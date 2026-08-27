@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1214" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Marco's brain</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230E6E68'/><path d='M15 20l4 4 7-9' stroke='%234FC7BC' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/><path d='M30 20h18M30 32h18M30 44h12' stroke='%23F4F6F7' stroke-width='5' stroke-linecap='round'/></svg>">
+<style>
+/* Schriften liegen im Ordner „fonts" und werden mit ausgeliefert - so sieht die
+   App auf jedem Gerät gleich aus und funktioniert ohne Netz. Beide stehen unter
+   der SIL Open Font License 1.1, siehe fonts/LIZENZ.txt */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("fonts/inter-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url("fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/instrumentserif-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url("fonts/instrumentserif-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+
+/* Schiefer und Petrol: kühle, ruhige Fläche, genau ein Akzent.
+   Farbe trägt hier Bedeutung - Petrol ist bedienbar, Moos ist erledigt,
+   Bernstein wartet, Ziegel ist endgültig. Alles andere bleibt neutral. */
+:root{
+  --paper:#F4F6F7; --card:#FFFFFF; --card-2:#EDF1F2; --karte-hoch:#FFFFFF;
+  --ink:#14181B; --ink-2:#4C555B; --ink-3:#79848A;
+  --line:#E3E7E9; --line-2:#CFD6D9;
+  --akz:#0E6E68; --akz-bg:#E1F0EE; --akz-hell:#3E9B93; --auf-akz:#FFFFFF;
+  --gold:#A0640B; --gold-bg:#FAEEDB;
+  --erf:#2C7A4C; --erf-bg:#E2F0E7;
+  --rot:#B3382C; --rot-bg:#FAE8E5;
+  --schatten:0 1px 2px rgba(16,26,30,.05);
+  --schatten-hoch:0 10px 30px rgba(16,26,30,.14);
+  --r:16px; --r-s:12px; --r-xs:9px;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --serif:"Instrument Serif","Iowan Old Style",Palatino,Georgia,serif;
+  --nav-h:64px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0E1214; --card:#171C1F; --card-2:#1F262A; --karte-hoch:#1C2226;
+  --ink:#E9EDEE; --ink-2:#A3AEB3; --ink-3:#77848A;
+  --line:#252D31; --line-2:#364247;
+  --akz:#4FC7BC; --akz-bg:#12302E; --akz-hell:#6FD8CE; --auf-akz:#04211F;
+  --gold:#E0A54E; --gold-bg:#32250F;
+  --erf:#5CBE85; --erf-bg:#12291C;
+  --rot:#E4857A; --rot-bg:#331B18;
+  --schatten:0 1px 2px rgba(0,0,0,.4);
+  --schatten-hoch:0 12px 34px rgba(0,0,0,.55);}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;
+  overscroll-behavior-y:none;padding-bottom:calc(var(--nav-h) + 96px + env(safe-area-inset-bottom))}
+#app{max-width:600px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.014em}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Zahlen sollen in Spalten stehen, nicht wackeln */
+.zahl,.anz,.mini,.sync,.badge,.bogen-kopf span,.tagblock-h span{font-variant-numeric:tabular-nums}
+
+header{padding:22px 0 10px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--akz);margin-bottom:3px}
+header h1{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:-.012em;line-height:1.08}
+.hd-zeile{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.sync{font-size:11px;font-weight:500;color:var(--ink-3);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 9px}
+.sync i{width:7px;height:7px;border-radius:99px;background:var(--ink-3)}
+.sync.on i{background:var(--erf)} .sync.off i{background:var(--gold)}
+
+/* Tagesbogen: der Fortschritt des Tages als durchgehende Linie */
+.bogen{margin:14px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;box-shadow:var(--schatten)}
+.bogen-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+.bogen-kopf b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.bogen-kopf span{font-size:11px;font-weight:500;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.balken{height:6px;border-radius:99px;background:var(--card-2);overflow:hidden;display:flex}
+.balken i{display:block;height:100%;background:var(--erf);border-radius:99px;transition:width .45s cubic-bezier(.3,1.2,.5,1)}
+.bogen.voll{border-color:color-mix(in srgb,var(--erf) 40%,var(--line));background:var(--erf-bg)}
+.bogen.voll .bogen-kopf b{color:var(--erf)}
+
+.sect{margin:24px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sect h2{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sect .zahl{font-size:11.5px;color:var(--ink-3);font-weight:500}
+
+/* Aufgabenzeile */
+.auf{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);
+  padding:12px 13px;margin-bottom:7px;box-shadow:var(--schatten);transition:border-color .15s,background .15s}
+.auf.fertig{background:transparent;border-color:transparent;box-shadow:none;padding-top:7px;padding-bottom:7px}
+.auf.ueber{border-left:3px solid var(--rot)}
+.hak{width:26px;height:26px;flex:none;border-radius:50%;border:1.8px solid var(--line-2);background:transparent;display:grid;place-items:center;padding:0;position:relative;transition:background .18s,border-color .18s}
+/* Der Kreis bleibt klein, die Trefferfläche wächst auf gut 44px - sonst trifft man ihn unterwegs nicht */
+.hak::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.hak svg{width:15px;height:15px;stroke:var(--card);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:22;stroke-dashoffset:22}
+.auf.fertig .hak{background:var(--erf);border-color:var(--erf)}
+.auf.fertig .hak svg{stroke-dashoffset:0;transition:stroke-dashoffset .28s ease .06s}
+.auf-txt{flex:1;min-width:0;font-size:15.5px;line-height:1.38;letter-spacing:-.006em;word-break:break-word}
+.auf.fertig .auf-txt{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.auf-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:5px}
+.auf-akt{display:flex;align-items:center;gap:2px;flex:none;align-self:center}
+.auf-akt button{border:0;background:transparent;color:var(--ink-3);padding:11px 8px;line-height:1;display:grid;place-items:center;min-height:44px}
+.auf-akt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.auf-akt button.weg:active{color:var(--rot)}
+.auf-notiz{margin-top:5px;font-size:12.5px;color:var(--ink-3);line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  border-left:2px solid var(--line-2);padding-left:8px}
+.griff{flex:none;align-self:center;border:0;background:transparent;color:var(--ink-3);padding:8px 5px;touch-action:none;cursor:grab;display:grid;place-items:center;border-radius:8px}
+.griff svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-linecap:round}
+.griff:active{cursor:grabbing;background:var(--card-2);color:var(--akz)}
+.punkt{width:8px;height:8px;border-radius:99px;flex:none;display:inline-block}
+.mini{font-size:11.5px;color:var(--ink-3);font-weight:450}
+.mini.spaet{color:var(--rot);font-weight:600}
+
+@keyframes puls{0%{transform:scale(1);opacity:.55}70%{transform:scale(2.1);opacity:0}100%{opacity:0}}
+@keyframes hupf{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.hak.feier,.uhak.feier{animation:hupf .34s ease}
+.hak.feier::after,.uhak.feier::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--erf);animation:puls .55s ease-out}
+@keyframes rein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.auf{animation:rein .18s ease}
+
+/* Schnelleingabe */
+.schnell{display:flex;gap:8px;margin-bottom:6px}
+.schnell input{flex:1}
+.filterzeile{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.filterknopf{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);
+  border-radius:var(--r-s);padding:11px 13px;font-size:14.5px;text-align:left;min-width:0;box-shadow:var(--schatten)}
+.filterknopf b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filterknopf .pfeil{margin-left:auto;color:var(--ink-3);font-size:12px}
+.filterknopf .anz{font-size:11.5px;color:var(--ink-3)}
+.wahlzeile{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;
+  border:0;border-bottom:1px solid var(--line);padding:13px 4px;font-size:15.5px}
+.wahlzeile:last-child{border-bottom:0}
+.wahlzeile[aria-pressed="true"]{color:var(--akz);font-weight:600}
+.wahlzeile .anz{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.gruppe{font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);
+  margin:20px 0 9px;display:flex;align-items:center;gap:10px}
+.gruppe::after{content:"";flex:1;height:1px;background:var(--line)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line-2);background:var(--card);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:500;
+  white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:background .14s,color .14s,border-color .14s}
+.chip[aria-pressed="true"]{background:var(--akz);color:var(--auf-akz);border-color:var(--akz)}
+.chip[aria-pressed="true"] .punkt{box-shadow:0 0 0 1.5px var(--auf-akz)}
+.chip .anz{font-size:11.5px;font-weight:500;color:var(--ink-3)}
+.chip[aria-pressed="true"] .anz{color:var(--auf-akz);opacity:.85}
+
+.btn{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-s);padding:11px 14px;font-weight:550;
+  letter-spacing:-.005em;transition:transform .1s,background .14s,border-color .14s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--akz);border-color:var(--akz);color:var(--auf-akz);box-shadow:0 1px 2px color-mix(in srgb,var(--akz) 30%,transparent)}
+.btn-wide{width:100%;display:block;text-align:center;padding:14px;font-size:16px}
+.btn-s{padding:7px 11px;font-size:14px;border-radius:8px}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--ink-3)}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+/* Aktionsleiste in Blättern: Symbol plus Wort, damit die Knöpfe unterscheidbar sind */
+.aktionen{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:14px}
+.aktionen button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-height:60px;padding:9px 4px;border:1px solid var(--line-2);border-radius:12px;background:var(--card);
+  color:var(--ink-2);font-size:12px;line-height:1.15;text-align:center}
+.aktionen button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.aktionen button:active{transform:scale(.97)}
+.aktionen .ak-akz{color:var(--akz);border-color:color-mix(in srgb,var(--akz) 32%,var(--line-2))}
+.aktionen .ak-gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 32%,var(--line-2))}
+.aktionen .ak-rot{color:var(--rot);border-color:color-mix(in srgb,var(--rot) 32%,var(--line-2))}
+.aktionen .ak-an{background:color-mix(in srgb,var(--akz) 12%,var(--card));color:var(--akz);border-color:var(--akz)}
+.fertig-knopf{margin-top:14px}
+.btn svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- Ziehen und Ablegen ----------
+   Die gezogene Zeile hebt ab, die anderen weichen aus. Beides läuft über
+   transform, damit nichts umbricht und der Finger nicht springt. */
+.dnd-laeuft{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.dnd-weicht{transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+.zieht{pointer-events:none;position:relative;z-index:30;cursor:grabbing;
+  box-shadow:var(--schatten-hoch);border-color:var(--akz)!important;
+  background:var(--karte-hoch);border-radius:var(--r-s);
+  transition:box-shadow .16s ease,transform 0s}
+[data-drop].drop-an{outline:2px dashed var(--akz);outline-offset:3px;border-radius:var(--r-s);background:color-mix(in srgb,var(--akz) 8%,transparent)}
+.morgenzone{min-height:52px;border:1px dashed var(--line-2);border-radius:var(--r-s);padding:6px;margin-bottom:10px;transition:border-color .15s,background .15s}
+.morgenzone .leer{padding:12px 8px;text-align:center}
+.notizspur{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.nspur{flex:0 0 auto;width:170px;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-left:3px solid var(--line-2);border-radius:var(--r-s);padding:11px 12px;min-height:64px;box-shadow:var(--schatten)}
+.nspur b{display:block;font-size:14px;font-weight:600;margin-bottom:3px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nspur span{font-size:12px;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:550;letter-spacing:.01em;padding:3px 9px;border-radius:7px;background:var(--card-2);color:var(--ink-2);white-space:nowrap}
+.tag-akz{background:var(--akz-bg);color:var(--akz)}
+.tag-gold{background:var(--gold-bg);color:var(--gold)}
+.tag-erf{background:var(--erf-bg);color:var(--erf)}
+
+/* Wochenspalten */
+.tagblock{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:9px;overflow:hidden;box-shadow:var(--schatten)}
+.tagblock.heute{border-color:var(--akz)}
+.tagblock-h{display:flex;align-items:baseline;justify-content:space-between;padding:11px 14px;background:var(--card-2)}
+.tagblock.heute .tagblock-h{background:var(--akz-bg)}
+.tagblock-h b{font-size:14.5px;font-weight:600}
+.tagblock.heute .tagblock-h b{color:var(--akz)}
+.tagblock-h span{font-size:10.5px;font-weight:500;color:var(--ink-3);letter-spacing:.06em}
+.tagblock .auf{border:0;border-radius:0;margin:0;border-top:1px solid var(--line);background:transparent}
+.tagblock .leer{padding:11px 13px;font-size:13.5px;color:var(--ink-3);border-top:1px solid var(--line)}
+
+/* Notizen */
+.notizreihe{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);
+  border-left-width:4px;border-radius:var(--r);margin-bottom:8px;overflow:hidden;box-shadow:var(--schatten)}
+.notiz{background:transparent;border:0;padding:13px 14px;flex:1;min-width:0;text-align:left;display:block}
+.notiz-akt{display:flex;flex-direction:column;justify-content:center;gap:2px;padding-right:6px}
+.notiz-akt button{border:0;background:transparent;color:var(--ink-3);padding:10px 8px;display:grid;place-items:center;min-height:40px}
+.notiz-akt svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.notiz b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.008em;line-height:1.3;margin-bottom:4px}
+.notiz p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notiz .nm{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.notiz mark{background:var(--gold-bg);color:var(--gold);padding:0 2px;border-radius:3px}
+.werkzeug{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0;position:sticky;top:0;background:var(--paper);z-index:2;border-bottom:1px solid var(--line)}
+.werkzeug button{border:1px solid var(--line-2);background:var(--card);border-radius:8px;min-width:38px;height:36px;padding:0 9px;font-size:14px;font-weight:500}
+.werkzeug button b{font-weight:700}
+.werkzeug button s{text-decoration:line-through}
+.editor{min-height:46vh;padding:14px 2px;font-size:16.5px;line-height:1.65;outline:none;
+  font-family:var(--sans);letter-spacing:-.006em;color:var(--ink)}
+.editor p{margin:0 0 10px}
+.editor:empty::before{content:attr(data-leer);color:var(--ink-3)}
+.editor h3{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;
+  color:var(--ink);margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.editor h3:first-child{margin-top:4px}
+.editor b,.editor strong{font-weight:650}
+.editor ul,.editor ol{padding-left:22px;margin:8px 0}
+.editor li{margin:3px 0}
+.editor img{max-width:100%;border-radius:10px;margin:10px 0;display:block}
+.editor hr{border:0;border-top:1px solid var(--line-2);margin:18px 0}
+.editor a{color:var(--akz)}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:transparent;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink-3);font-size:10.5px;font-weight:500;letter-spacing:.01em}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current="page"]{color:var(--akz);font-weight:600}
+.badge{position:absolute;transform:translate(15px,-11px);background:var(--akz);color:var(--auf-akz);font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+
+.sheet{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 45%,transparent);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;animation:rein .16s ease}
+.sheet-in{background:var(--paper);width:100%;max-width:520px;max-height:88vh;overflow-y:auto;border-radius:20px;
+  border:1px solid var(--line);padding:18px 16px 20px;box-shadow:var(--schatten-hoch)}
+@media (max-height:560px){.sheet{align-items:flex-end;padding:0}.sheet-in{max-height:96vh;border-radius:20px 20px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+.grab{width:38px;height:4px;border-radius:99px;background:var(--line-2);margin:0 auto 14px}
+.sheet-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sheet-kopf h2{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:-.01em}
+.hinweis{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:var(--r-s);
+  padding:12px 14px;margin-bottom:12px;font-size:14px;box-shadow:var(--schatten);animation:rein .2s ease}
+.hinweis span{flex:1}
+.hinweis button{border:0;background:transparent;color:var(--paper);font-weight:650;text-decoration:underline;padding:2px 4px}
+.leerzustand{text-align:center;padding:40px 20px;color:var(--ink-3)}
+.leerzustand b{display:block;font-family:var(--serif);font-weight:400;color:var(--ink);font-size:22px;margin-bottom:6px}
+.note{font-size:13px;color:var(--ink-3);line-height:1.55}
+input[type=text],input[type=search],input[type=url],input[type=date],input[type=number],select,textarea{
+  font-family:inherit;font-size:16px;width:100%;padding:12px 13px;border:1px solid var(--line-2);
+  border-radius:var(--r-s);background:var(--card);color:var(--ink);transition:border-color .14s,box-shadow .14s}
+input[type=text]:focus,input[type=search]:focus,input[type=url]:focus,input[type=number]:focus,textarea:focus{
+  border-color:var(--akz);box-shadow:0 0 0 3px color-mix(in srgb,var(--akz) 14%,transparent);outline:none}
+label.fl{display:block;font-size:12.5px;color:var(--ink-2);margin:14px 0 5px;font-weight:600;letter-spacing:.01em}
+.liste-zeile{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:11px 13px;margin-bottom:7px;box-shadow:var(--schatten)}
+.liste-zeile b{font-size:15px;font-weight:600}
+pre{font-family:var(--mono);font-size:12px;background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-s);padding:11px;overflow-x:auto;line-height:1.5}
+code{font-family:var(--mono);font-size:12.5px;background:var(--card-2);padding:2px 5px;border-radius:5px;word-break:break-all}
+/* Das Kalendersymbol im Datumsfeld ist von Haus aus dunkelgrau und verschwand
+   damit auf dunklem Grund. Im dunklen Bild wird es weiß gedreht. */
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.9;cursor:pointer}
+@media (prefers-color-scheme:dark){
+  input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2.2);opacity:1}}
+input:focus-visible,button:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--akz);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Unteraufgaben: genau eine Ebene, eingerückt an einer Linie.
+   Die Zeile bleibt eine Zeile - der Block hängt in der Textspalte, damit Haken,
+   Griff und Ablegezonen der Hauptaufgabe unverändert weiterarbeiten. */
+.unter{margin-top:9px;padding-left:11px;border-left:2px solid var(--line-2)}
+.auf.aufgeklappt > .griff,.auf.aufgeklappt > .auf-akt{align-self:flex-start;margin-top:3px}
+.uzeile{display:flex;align-items:flex-start;gap:9px;padding:5px 0}
+.uhak{width:20px;height:20px;flex:none;border-radius:50%;border:1.6px solid var(--line-2);background:transparent;
+  display:grid;place-items:center;padding:0;position:relative;transition:background .18s,border-color .18s}
+.uhak::before{content:"";position:absolute;inset:-11px;border-radius:50%}
+.uhak svg{width:12px;height:12px;stroke:var(--card);stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:22;stroke-dashoffset:22}
+.uzeile.fertig .uhak,.usheet.fertig .uhak{background:var(--erf);border-color:var(--erf)}
+.uzeile.fertig .uhak svg,.usheet.fertig .uhak svg{stroke-dashoffset:0;transition:stroke-dashoffset .28s ease .06s}
+.utxt{flex:1;min-width:0;font-size:14.5px;line-height:1.36;letter-spacing:-.004em;word-break:break-word}
+.uzeile.fertig .utxt{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.ugriff{flex:none;align-self:center;border:0;background:transparent;color:var(--ink-3);padding:7px 3px;
+  touch-action:none;cursor:grab;display:grid;place-items:center;border-radius:7px}
+.ugriff svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-linecap:round}
+.ugriff:active{cursor:grabbing;color:var(--akz)}
+.uneu{display:flex;gap:6px;margin-top:7px;padding-left:13px}
+.uneu input{padding:8px 11px;border-radius:9px}   /* Schriftgröße bleibt bei 16px, sonst zoomt iOS beim Fokus */
+.uneu button{padding:7px 12px;font-size:14px;border-radius:9px;flex:none}
+/* Der Fortschritt sitzt in der Metazeile und ist zugleich der Schalter zum Aufklappen */
+.ufort{border:1px solid color-mix(in srgb,var(--akz) 24%,transparent);background:var(--akz-bg);color:var(--akz);
+  border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:650;display:inline-flex;align-items:center;gap:5px;min-height:26px}
+.ufort.voll{color:var(--erf);background:var(--erf-bg);border-color:color-mix(in srgb,var(--erf) 26%,transparent)}
+.ufort .pf{display:inline-block;font-size:10px;transition:transform .16s}
+.ufort[aria-expanded="true"] .pf{transform:rotate(90deg)}
+/* Kopfzeile: die Hauptaufgabe als Zusammenhang, nicht als eigene Aufgabe */
+.ukopf{display:flex;align-items:center;gap:7px;margin:14px 0 5px;padding:0 3px}
+.ukopf svg{width:15px;height:15px;flex:none;stroke:var(--ink-3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ukopf button{border:0;background:transparent;padding:3px 0;font-size:12.5px;font-weight:650;color:var(--ink-2);
+  min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ukopf .zahl{margin-left:auto;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+/* Unteraufgaben im Blatt: Fortschritt und Liste zum Bearbeiten */
+.ubalken{height:5px;border-radius:99px;background:var(--card-2);overflow:hidden;margin:1px 0 9px}
+.ubalken i{display:block;height:100%;background:var(--erf);border-radius:99px;transition:width .4s cubic-bezier(.3,1.2,.5,1)}
+.usheet{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.usheet:last-child{border-bottom:0}
+.usheet .t{flex:1;min-width:0;border:0;background:transparent;padding:0;font-size:15px;color:inherit;
+  text-align:left;word-break:break-word}
+.usheet.fertig .t{color:var(--ink-3);text-decoration:line-through}
+.usheet .weg{border:0;background:transparent;color:var(--ink-3);padding:6px 7px;font-size:14px}
+
+/* Der eigene Rhythmus: Zahl und Einheit in einer Zeile */
+.wdh-eigen{display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap}
+.wdh-eigen input{width:78px;flex:none;text-align:center}
+.wdh-eigen .chips{flex:1;min-width:150px}
+
+/* Kleiner Sprungknopf, der neben einer Überschrift Platz findet */
+.ikon{border:1px solid var(--line-2);background:var(--card-2);color:var(--ink-2);border-radius:9px;
+  padding:5px 7px;line-height:0;display:inline-grid;place-items:center;align-self:center;flex:none;
+  transition:transform .1s,color .14s,border-color .14s}
+.ikon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ikon:active{transform:scale(.94);color:var(--akz);border-color:var(--akz)}
+
+/* Zeilenknöpfe: der kurze Weg in den Tag, ohne die Zeile zu überladen */
+.zeilentakt{display:flex;gap:6px;margin-top:7px}
+.ztakt{border:1px solid var(--line);background:var(--card-2);color:var(--ink-2);
+  border-radius:99px;padding:4px 11px;font-size:12px;font-weight:550;min-height:30px}
+.ztakt:active{transform:scale(.96)}
+.mini.liegt{color:var(--gold);font-weight:550}
+
+/* Schnelleingabe in Daumenreichweite: schwebt über der Navigationsleiste */
+.daumen{position:fixed;right:16px;bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));
+  width:54px;height:54px;border-radius:18px;border:0;background:var(--akz);color:var(--auf-akz);
+  font-size:26px;font-weight:400;line-height:1;display:grid;place-items:center;z-index:41;
+  box-shadow:0 6px 20px color-mix(in srgb,var(--akz) 40%,transparent),0 2px 6px rgba(16,26,30,.18)}
+.daumen{transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .22s ease}
+.daumen:active{transform:scale(.94)}
+/* Beim Blättern nach unten tritt der Knopf zur Seite und gibt den Text frei,
+   beim Blättern nach oben ist er sofort wieder da. */
+.daumen.weg{transform:translateY(120px);opacity:0;pointer-events:none}
+/* Solange ein Fenster offen ist, hat der Knopf nichts zu suchen */
+#sheet:not(:empty) + .daumen{display:none}
+@media (min-width:700px){.daumen{right:calc(50% - 320px)}}
+
+/* Wochentopf und Rückblick */
+.topfzeile{display:flex;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--line);
+  border-radius:var(--r-s);padding:11px 13px;margin-bottom:7px;font-size:14.5px}
+.topfzeile .rest{margin-left:auto;font-size:11.5px;color:var(--ink-3)}
+.rbtag{margin:14px 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3)}
+.rbzeile{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:14px}
+.rbzeile s{color:var(--ink-3)}
+
+/* Verbindung zwischen Aufgabe und Notiz */
+.verweis{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--akz);
+  background:var(--akz-bg);border:1px solid color-mix(in srgb,var(--akz) 22%,transparent);border-radius:99px;padding:3px 10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="hd-zeile">
+      <div><div class="eyebrow" id="eyebrow">Heute</div><h1 id="titel">Marco's brain</h1></div>
+      <div id="hdside"></div>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav id="nav"></nav>
+<div id="sheet"></div>
+<button class="daumen" id="daumen" onclick="daumenKnopf()" aria-label="Neu eintragen">+</button>
+<input type="file" id="bildwahl" accept="image/*" style="display:none">
+<input type="file" id="asanawahl" accept=".csv,text/csv,text/plain" multiple style="display:none">
+<script>
+/* ===== Marco's brain: Aufgaben und Notizen ===== */
+const KEY="tagwerk.v1";
+const APP_NAME="Marco's brain";
+const VERSION="2.4";
+const TAG_MS=86400000;
+const TAGE=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+const TAGE_K=["Mo","Di","Mi","Do","Fr","Sa","So"];
+const MONATE=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+/* Listenfarben aus derselben Familie wie das übrige Bild: gedeckt, gleich hell,
+   damit acht Punkte nebeneinander nicht schreien. */
+const FARBEN=["#0E6E68","#2C6E9B","#5A57A8","#8A4C74","#A0640B","#2C7A4C","#B3382C","#5B6770"];
+/* Wer die App vor der Auffrischung genutzt hat, hat noch die alten Vorgabefarben
+   in den Listen stehen. Genau diese - und nur diese - werden einmalig ersetzt. */
+const FARBEN_ALT={"#4A2D6E":"#0E6E68","#136B54":"#2C7A4C","#9A6512":"#A0640B","#9B3327":"#B3382C",
+  "#2A6478":"#2C6E9B","#7A3B62":"#8A4C74","#4C6B18":"#5A57A8","#5C5850":"#5B6770"};
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Der Zähler macht die Kennung auch dann eindeutig, wenn hunderte Einträge in
+   derselben Millisekunde entstehen. Zwei gleiche Kennungen hätten sonst einen
+   Eintrag überschrieben. */
+let idZaehler=0;
+const id6=()=>Date.now().toString(36)+(idZaehler++).toString(36)+Math.random().toString(36).slice(2,5);
+/* Streng aufsteigend, ohne Ausnahme. Ein Zähler modulo 100 sprang beim Überlauf
+   zurück - die eigene Reihenfolge war danach durcheinander. */
+let posLetzte=0;
+function naechstePos(){
+  const p=Math.max(Date.now()*100,posLetzte+1);
+  posLetzte=p;
+  return p;
+}
+/* normText für Suche über ganze Texte, slug für kurze Schlüssel */
+const normText=s=>String(s==null?"":s).toLowerCase()
+  .replace(/[äÄ]/g,"ae").replace(/[öÖ]/g,"oe").replace(/[üÜ]/g,"ue").replace(/ß/g,"ss")
+  .replace(/[^a-z0-9]+/g,"_");
+const slug=s=>normText(s).replace(/^_|_$/g,"").slice(0,60);
+
+/* ---------- Datum ---------- */
+const iso=d=>{const x=new Date(d);x.setHours(12,0,0,0);return x.toISOString().slice(0,10);};
+const heute=()=>iso(new Date());
+const morgen=()=>iso(new Date(Date.now()+TAG_MS));
+const ausIso=s=>{const [j,m,t]=s.split("-").map(Number);return new Date(j,m-1,t,12);};
+const wochentag=s=>(ausIso(s).getDay()+6)%7;
+function wochenStart(versatz=0){
+  const d=new Date(); d.setHours(12,0,0,0);
+  d.setDate(d.getDate()-((d.getDay()+6)%7)+versatz*7);
+  return d;
+}
+const wochenTage=(versatz=0)=>{const a=wochenStart(versatz);return [...Array(7)].map((_,i)=>iso(new Date(a.getTime()+i*TAG_MS)));};
+function kw(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const j=new Date(Date.UTC(t.getUTCFullYear(),0,1));return "KW "+Math.ceil(((t-j)/86400000+1)/7);}
+function datumText(s){
+  if(s===heute())return "Heute";
+  if(s===morgen())return "Morgen";
+  if(s===iso(new Date(Date.now()-TAG_MS)))return "Gestern";
+  const d=ausIso(s), diff=Math.round((d-ausIso(heute()))/TAG_MS);
+  if(diff>0&&diff<7)return TAGE[wochentag(s)];
+  return TAGE_K[wochentag(s)]+", "+d.getDate()+". "+MONATE[d.getMonth()].slice(0,3);
+}
+const istHeuteFertig=a=>a.fertig&&iso(new Date(a.fertig))===heute();
+
+/* ---------- Zustand ---------- */
+const STARTKAT=()=>({
+  k_all:{n:"Allgemein",f:"#5B6770",art:"beides",pos:0},
+  k_geb:{n:"Geburt",f:"#8A4C74",art:"beides",pos:1},
+  k_arb:{n:"Arbeit",f:"#2C6E9B",art:"beides",pos:2},
+  k_idee:{n:"Ideen",f:"#A0640B",art:"beides",pos:3}
+});
+const leer=()=>({aufgaben:{},notizen:{},kategorien:STARTKAT(),einst:{},tot:{},version:VERSION});
+let S=leer();
+let cfg={db:"",hid:"",name:""};
+let tab="heute", es=null, syncState="lokal", queue=[];
+const SYNCTEXT={lokal:"nur auf diesem Gerät",verbindet:"verbindet …",live:"live verbunden",wartet:"wartet auf Verbindung",getrennt:"getrennt, versucht erneut",verweigert:"Zugriff verweigert",fehlt:"Datenbank nicht gefunden"};
+const SYNC_FEHLER={
+  verweigert:"Die Datenbank verweigert den Zugriff. Prüft die Sicherheitsregeln in Firebase und ob der Code mindestens 20 Zeichen hat.",
+  fehlt:"Unter dieser Datenbank-URL antwortet niemand. Prüft die URL aus der Firebase-Konsole."};
+let katFilter="alle", notizSuche="", notizFilter="aktiv", wochenVersatz=0, offenAuf=null;
+let sortAn=false, aufSuche="", hinweisDaten=null, hinweisTimer=null, wocheFertig=true;
+const WDH={taeglich:"Täglich",zweitaeglich:"Alle 2 Tage",woechentlich:"Wöchentlich",
+  monatlich:"Monatlich",jaehrlich:"Jährlich",eigen:"Benutzerdefiniert"};
+/* Jeder Rhythmus ist im Grunde eine Zahl und eine Einheit. Die benannten sind nur
+   bequeme Namen dafür; „eigen" macht beides frei einstellbar (wdhZahl, wdhEinheit).
+   Bei „wöchentlich" darf zusätzlich der Wochentag festliegen (wdhTag), statt sich
+   aus dem Abhaktag zu ergeben. */
+const WDH_EINHEIT={tag:"Tage",woche:"Wochen",monat:"Monate",jahr:"Jahre"};
+const WDH_EINS={tag:"Jeden Tag",woche:"Jede Woche",monat:"Jeden Monat",jahr:"Jedes Jahr"};
+const WDH_FEST={taeglich:{zahl:1,einheit:"tag"},zweitaeglich:{zahl:2,einheit:"tag"},
+  woechentlich:{zahl:1,einheit:"woche"},monatlich:{zahl:1,einheit:"monat"},jaehrlich:{zahl:1,einheit:"jahr"}};
+const wdhZahlOk=z=>Math.max(1,Math.min(99,parseInt(z,10)||1));
+function wdhSchritt(a){
+  if(!a||!a.wdh) return null;
+  if(a.wdh==="eigen") return {zahl:wdhZahlOk(a.wdhZahl),einheit:WDH_EINHEIT[a.wdhEinheit]?a.wdhEinheit:"tag"};
+  return WDH_FEST[a.wdh]||null;
+}
+/* Was in der Zeile steht. „Alle 1 Wochen" wäre schlechtes Deutsch. */
+function wdhText(a){
+  const s=wdhSchritt(a); if(!s) return "";
+  if(a.wdh!=="eigen") return WDH[a.wdh];
+  return s.zahl===1?WDH_EINS[s.einheit]:"Alle "+s.zahl+" "+WDH_EINHEIT[s.einheit];
+}
+/* Ab so vielen Tagen ohne Termin meldet sich eine gesammelte Aufgabe leise */
+const LIEGT_AB=14;
+
+/* Kurze Rückmeldung mit optionaler Rücknahme, statt Bestätigungsdialoge */
+function hinweis(text,aktionText,aktion){
+  clearTimeout(hinweisTimer);
+  hinweisDaten={text,aktionText,aktion};
+  hinweisTimer=setTimeout(()=>{hinweisDaten=null;render();},7000);
+  render();
+}
+function hinweisLeiste(){
+  if(!hinweisDaten) return "";
+  return `<div class="hinweis"><span>${esc(hinweisDaten.text)}</span>
+    ${hinweisDaten.aktionText?`<button onclick="hinweisAktion()">${esc(hinweisDaten.aktionText)}</button>`:""}
+    <button onclick="hinweisWeg()" aria-label="Schließen">✕</button></div>`;
+}
+function hinweisAktion(){ const h=hinweisDaten; hinweisDaten=null; clearTimeout(hinweisTimer); if(h&&h.aktion)h.aktion(); else render(); }
+function hinweisWeg(){ hinweisDaten=null; clearTimeout(hinweisTimer); render(); }
+
+/* ---------- Speicher und Synchronisierung ---------- */
+function lesenLokal(){
+  try{const v=localStorage.getItem(KEY); if(v)S={...leer(),...JSON.parse(v)};}catch(e){}
+  try{const c=localStorage.getItem(KEY+".cfg"); if(c)cfg={...cfg,...JSON.parse(c)};}catch(e){}
+  try{const q=localStorage.getItem(KEY+".q"); if(q)queue=JSON.parse(q);}catch(e){}
+  ["aufgaben","notizen","kategorien","einst","tot"].forEach(f=>{if(!S[f]||typeof S[f]!=="object")S[f]={};});
+  if(!Object.keys(S.kategorien).length)S.kategorien=STARTKAT();
+  farbenAuffrischen();
+  totAufraeumen();
+}
+/* Beim Umstieg auf das neue Farbbild: Listen, die noch eine alte Vorgabefarbe
+   tragen, bekommen deren Entsprechung. Selbst gewählte Farben bleiben, wie sie
+   sind. Die Zuordnung ist in sich geschlossen - ein zweiter Durchlauf ändert
+   nichts mehr -, deshalb darf sie auch nach jedem Abgleich wieder laufen. */
+function farbenAuffrischen(){
+  Object.entries(S.kategorien||{}).forEach(([id,k])=>{
+    const neu=k&&FARBEN_ALT[String(k.f||"").toUpperCase()];
+    if(neu) S.kategorien[id]={...k,f:neu};
+  });
+}
+function schreibenLokal(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(S));
+    localStorage.setItem(KEY+".cfg",JSON.stringify(cfg));
+    localStorage.setItem(KEY+".q",JSON.stringify(queue));
+  }catch(e){ if(String(e).match(/quota|Quota/)) alert("Der Speicher des Browsers ist voll. Meist liegt das an Bildern in Notizen - ältere Notizen archivieren und löschen schafft Platz."); }
+}
+const basis=()=>cfg.db&&cfg.hid?cfg.db.replace(/\/$/,"")+"/haushalte/"+cfg.hid:null;
+function setPfad(o,pfad,daten){
+  const p=pfad.split("/").filter(Boolean);
+  if(!p.length){S=daten?{...leer(),...daten}:leer();return;}
+  let z=o;
+  for(let i=0;i<p.length-1;i++){if(typeof z[p[i]]!=="object"||z[p[i]]===null)z[p[i]]={};z=z[p[i]];}
+  if(daten===null)delete z[p[p.length-1]]; else z[p[p.length-1]]=daten;
+}
+/* Wurzel und Unterpfad brauchen unterschiedliche Adressen */
+const adresse=pfad=>{const b=basis();return pfad?b+"/"+pfad+".json":b+".json";};
+
+/* Bei diesen beiden Zuständen hilft kein erneuter Versuch - weiterzusenden würde
+   den Fehler nur verschleiern, statt ihn zu zeigen. */
+const dauerfehler=()=>syncState==="verweigert"||syncState==="fehlt";
+function zustandSetzen(neu){ if(syncState===neu)return; syncState=neu; nav(); }
+/* Jede Änderung geht durch die Warteschlange. Dadurch bleibt die Reihenfolge
+   erhalten, ein Abbruch mittendrin verliert nichts, und je Pfad wartet nur der
+   jüngste Stand - sonst stauen sich beim Tippen hunderte überholte Fassungen. */
+function einreihen(pfad,wert){
+  if(!pfad){ queue=[{pfad:"",wert}]; return; }   /* Gesamtstand ersetzt alles Wartende */
+  const i=queue.findIndex(q=>q.pfad===pfad);
+  if(i>=0)queue.splice(i,1);
+  queue.push({pfad,wert});
+  if(queue.length>800)queue.splice(0,queue.length-800);
+}
+async function schicken(pfad,wert){
+  const res=await fetch(adresse(pfad),{method:wert===null?"DELETE":"PUT",
+    headers:{"Content-Type":"application/json"},body:wert===null?undefined:JSON.stringify(wert)});
+  if(res.status===401||res.status===403){const e=new Error("verweigert");e.dauerhaft="verweigert";throw e;}
+  if(res.status===404){const e=new Error("fehlt");e.dauerhaft="fehlt";throw e;}
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  return true;
+}
+let flussLaeuft=false;
+async function flush(){
+  if(!basis()||flussLaeuft||!queue.length||dauerfehler()) return;
+  flussLaeuft=true;
+  try{
+    while(queue.length){
+      const eintrag=queue[0];
+      try{
+        await schicken(eintrag.pfad,eintrag.wert);
+      }catch(e){
+        if(e&&e.dauerhaft){ zustandSetzen(e.dauerhaft); break; }
+        if(syncState==="live") zustandSetzen("wartet");
+        break;                                   /* Eintrag bleibt vorn liegen */
+      }
+      queue.shift();                             /* erst nach bestätigtem Erfolg entfernen */
+      schreibenLokal();
+      if(syncState!=="live"&&syncState!=="verbindet") zustandSetzen("live");
+    }
+  } finally { flussLaeuft=false; schreibenLokal(); nav(); }
+}
+function senden(pfad,wert){
+  if(!basis()) return false;
+  einreihen(pfad,wert); schreibenLokal(); flush();
+  return true;
+}
+/* ---------- Grabsteine: gelöscht bleibt gelöscht ----------
+   Eine Löschung ist auf beiden Geräten nur eine Abwesenheit. Beim
+   Zusammenführen gewinnt aber jeder Eintrag, den es irgendwo noch gibt - eine
+   Abwesenheit kann gegen ihn nichts ausrichten. Genau daran ist eine gelöschte
+   Notiz vom anderen Gerät zurückgekommen. Deshalb hinterlässt jedes Löschen
+   jetzt eine Notiz über sich selbst: Kennung und Zeitpunkt. Wer den Eintrag
+   später wieder sieht, weiß, dass er älter ist als seine Löschung, und lässt
+   ihn liegen. Wird derselbe Eintrag danach wirklich wieder angelegt - etwa über
+   „Rückgängig" -, trägt er einen neueren Stempel und der Grabstein fällt. */
+const TOT_HALTEN=90*TAG_MS;
+const EINTRAGSPFAD=/^(aufgaben|notizen|kategorien)\/([^/]+)$/;
+const totSchluessel=pfad=>pfad.replace("/",":");
+const totZeit=pfad=>+(S.tot||{})[totSchluessel(pfad)]||0;
+/* Gilt der Eintrag als gelöscht? Nur wenn es überhaupt einen Grabstein gibt -
+   Einträge aus alten Fassungen tragen gar keinen Zeitstempel, und ohne diese
+   Bedingung wäre jeder von ihnen gelöscht. Die Löschung muss außerdem echt
+   jünger sein als die letzte Änderung: bei Gleichstand - zwei Vorgänge in
+   derselben Millisekunde - bleibt der Eintrag. Etwas fälschlich zu behalten ist
+   der harmlosere der beiden Irrtümer. */
+const istTot=(pfad,eintrag)=>{const t=totZeit(pfad); return t>0&&t>stempel(eintrag);};
+function grabstein(pfad,wert,verschicken=true){
+  const m=EINTRAGSPFAD.exec(pfad); if(!m) return;
+  const k=totSchluessel(pfad);
+  if(!S.tot||typeof S.tot!=="object") S.tot={};
+  if(wert===null){
+    const t=Date.now(); S.tot[k]=t;
+    if(verschicken) senden("tot/"+k,t);
+  } else if(S.tot[k]!=null){
+    delete S.tot[k];
+    if(verschicken) senden("tot/"+k,null);
+  }
+}
+/* Nach drei Monaten hat jedes Gerät die Löschung gesehen - dann darf der
+   Grabstein selbst verschwinden, sonst wächst er ewig mit. */
+function totAufraeumen(){
+  const grenze=Date.now()-TOT_HALTEN;
+  Object.entries(S.tot||{}).forEach(([k,t])=>{
+    if(+t<grenze){ delete S.tot[k]; if(basis()) senden("tot/"+k,null); }
+  });
+}
+function mut(pfad,wert,neuZeichnen=true){
+  setPfad(S,pfad,wert); grabstein(pfad,wert); schreibenLokal(); senden(pfad,wert);
+  if(neuZeichnen) render();
+}
+/* Jede Änderung an einem Eintrag muss einen Zeitstempel mitführen: beim
+   Zusammenführen entscheidet er, welche Fassung gewinnt. Ohne ihn machte ein
+   Gerät mit altem Stand das Abhaken, Anheften oder Verschieben wieder rückgängig,
+   weil die alte Fassung durch ihr „fertig" den jüngeren Stempel trug.
+   `ts` ist reiner Abgleichsstempel - `geaendert` bleibt dem Inhalt vorbehalten,
+   damit die Sortierung „zuletzt geändert" weiter stimmt. */
+function eintragAendern(feld,id,felder,neuZeichnen=true){
+  const alt=(S[feld]||{})[id]; if(!alt) return;
+  mut(feld+"/"+id,{...alt,...felder,ts:Date.now()},neuZeichnen);
+}
+const aufAendern=(id,felder,neuZeichnen=true)=>eintragAendern("aufgaben",id,felder,neuZeichnen);
+const notizAendern=(id,felder,neuZeichnen=true)=>eintragAendern("notizen",id,felder,neuZeichnen);
+
+/* ---------- Zusammenführen statt Überschreiben ----------
+   Beim Verbinden treffen zwei Stände aufeinander. Pro Eintrag gewinnt der
+   jüngere Zeitstempel, Einträge die es nur auf einer Seite gibt bleiben erhalten. */
+/* Der jüngste aller Zeitstempel zählt - nicht der erstbeste. Sonst gewinnt eine
+   Fassung mit altem „fertig" gegen eine neuere ohne. `pos` trägt den Zeitpunkt
+   mal hundert in sich und wird dafür zurückgerechnet. */
+const stempel=v=>{
+  if(!v||typeof v!=="object") return 0;
+  return Math.max(+v.ts||0,+v.geaendert||0,+v.fertig||0,+v.erstellt||0,Math.floor((+v.pos||0)/100));
+};
+function zusammenfuehren(fern){
+  const vorher=JSON.stringify(S);
+  const neu={...leer()};
+  /* Zuerst die Grabsteine beider Seiten: sie entscheiden mit, was überhaupt
+     zurückkommen darf. Je Kennung zählt der jüngste Löschzeitpunkt. */
+  const tot={...((fern&&fern.tot)||{})};
+  Object.entries(S.tot||{}).forEach(([k,t])=>{ if(+t>+(tot[k]||0)) tot[k]=+t; });
+  neu.tot=tot;
+  S.tot=tot;                                   /* damit istTot gleich den vollen Stand sieht */
+  ["aufgaben","notizen","kategorien"].forEach(f=>{
+    const lokal=S[f]||{}, entfernt=(fern&&fern[f])||{};
+    const raus={};
+    new Set([...Object.keys(entfernt),...Object.keys(lokal)]).forEach(k=>{
+      const v=lokal[k], r=entfernt[k];
+      const sieger=(v&&(!r||stempel(v)>stempel(r)))?v:r;
+      if(!sieger) return;
+      if(istTot(f+"/"+k,sieger)) return;       /* seit der Löschung nicht angefasst - bleibt fort */
+      raus[k]=sieger;
+    });
+    neu[f]=raus;
+  });
+  neu.einst={...((fern&&fern.einst)||{}),...(S.einst||{})};
+  S=neu; farbenAuffrischen(); schreibenLokal();
+  /* Alles, was die Gegenseite noch nicht kennt, hochschieben - dazu gehören
+     ausdrücklich auch die Grabsteine und die dadurch entfernten Einträge. */
+  const auszug=z=>JSON.stringify({aufgaben:(z&&z.aufgaben)||{},notizen:(z&&z.notizen)||{},
+    kategorien:(z&&z.kategorien)||{},tot:(z&&z.tot)||{}});
+  if(auszug(fern)!==auszug(neu)) senden("",S);
+  if(vorher!==JSON.stringify(S)) render();
+}
+
+/* Was von außen hereinkommt, geht durch dieselbe Prüfung wie ein Abgleich:
+   Ein Eintrag, der hier längst gelöscht ist und seither nicht angefasst wurde,
+   wird nicht wieder aufgenommen - stattdessen bekommt die Gegenseite die
+   Löschung noch einmal geschickt, denn offenbar kennt sie sie nicht. */
+function fernSetzen(pfad,daten){
+  const rein=String(pfad||"").replace(/^\//,"");
+  if(EINTRAGSPFAD.test(rein)){
+    if(daten===null){ grabstein(rein,null,false); setPfad(S,rein,null); return; }
+    if(istTot(rein,daten)){ senden(rein,null); return; }
+    grabstein(rein,daten);
+  }
+  setPfad(S,rein,daten);
+}
+
+/* ---------- Verbindung mit Selbstheilung ---------- */
+let erstesPut=true, wiederTimer=null, versuche=0;
+function verbinden(){
+  if(es){try{es.close();}catch(e){} es=null;}
+  clearTimeout(wiederTimer);
+  if(!basis()){zustandSetzen("lokal");return;}
+  zustandSetzen("verbindet"); erstesPut=true;
+  try{
+    es=new EventSource(adresse(""));
+    es.addEventListener("put",e=>{
+      let d; try{ d=JSON.parse(e.data); }catch(err){ return; }
+      if(!d||typeof d!=="object") return;
+      /* Jedes vollständige Update wird zusammengeführt, nie blind übernommen.
+         Stimmen beide Stände überein, entsteht dabei kein weiterer Schreibvorgang. */
+      if(d.path==="/"||d.path===""){ erstesPut=false; zusammenfuehren(d.data); return; }
+      fernSetzen(d.path,d.data); schreibenLokal(); render();
+    });
+    es.addEventListener("patch",e=>{
+      let d; try{ d=JSON.parse(e.data); }catch(err){ return; }
+      if(!d||typeof d!=="object") return;
+      Object.entries(d.data||{}).forEach(([k,v])=>fernSetzen((d.path==="/"?"":d.path)+"/"+k,v));
+      schreibenLokal(); render();
+    });
+    es.addEventListener("keep-alive",()=>zustandSetzen("live"));
+    /* Firebase meldet abgelehnte Regeln über eigene Ereignisse, nicht über einen Fehler */
+    es.addEventListener("cancel",()=>{zustandSetzen("verweigert");try{es.close();}catch(err){}es=null;});
+    es.addEventListener("auth_revoked",()=>{zustandSetzen("verweigert");try{es.close();}catch(err){}es=null;});
+    es.onopen=()=>{ versuche=0; zustandSetzen("live"); flush(); };
+    es.onerror=()=>{ if(dauerfehler())return; zustandSetzen("getrennt"); neuVerbinden(); };
+  }catch(e){ zustandSetzen("getrennt"); neuVerbinden(); }
+}
+/* Nach einem Abbruch mit wachsendem Abstand erneut versuchen, höchstens alle 30 Sekunden */
+function neuVerbinden(){
+  clearTimeout(wiederTimer);
+  if(dauerfehler()) return;   /* gegen abgelehnte Regeln hilft kein Wiederholen */
+  const wartezeit=Math.min(30000,1000*Math.pow(2,Math.min(versuche++,5)));
+  wiederTimer=setTimeout(()=>{ if(basis()&&syncState!=="live") verbinden(); },wartezeit);
+}
+/* Kommt das Gerät aus dem Ruhezustand, ist die Verbindung meist tot */
+function syncPruefen(){
+  if(!basis()||dauerfehler()) return;
+  flush();
+  if(syncState!=="live"&&syncState!=="verbindet"){ versuche=0; verbinden(); }
+}
+if(typeof addEventListener!=="undefined"){
+  addEventListener("online",()=>{versuche=0;syncPruefen();});
+  addEventListener("offline",()=>{if(syncState==="live"){syncState="getrennt";nav();}});
+}
+
+/* ---------- Aufgaben ---------- */
+const kat=k=>S.kategorien[k]||{n:"Ohne Liste",f:"#8E8981"};
+const aufListe=()=>Object.entries(S.aufgaben||{}).map(([id,a])=>({id,...a}));
+const offen=a=>!a.fertig;
+const sortiert=arr=>arr.sort((a,b)=>(a.pos||0)-(b.pos||0)||(a.erstellt||0)-(b.erstellt||0));
+
+/* ---------- Unteraufgaben ----------
+   Eine Aufgabe wird zur Unteraufgabe, indem sie in `eltern` die Kennung ihrer
+   Hauptaufgabe trägt. Sonst bleibt sie eine ganz gewöhnliche Aufgabe: eigener
+   Termin, eigene Liste, eigene Wiederholung, eigene Notiz, eigener Haken.
+
+   Genau eine Ebene. Enkel wären in einer Zeile nicht mehr zu lesen und beim
+   Ziehen nicht mehr vorherzusagen; `aufgabeAnlegen()` und `unterordnen()`
+   weisen sie deshalb ab.
+
+   Zeigt `eltern` ins Leere - die Hauptaufgabe wurde auf dem anderen Gerät
+   gelöscht -, gilt der Eintrag wieder als Hauptaufgabe. Das heilt sich von
+   selbst und braucht keinen Aufräumlauf und keine Grabsteinpflege. */
+const istUnter=a=>{
+  const e=a&&a.eltern&&a.eltern!==a.id?S.aufgaben[a.eltern]:null;
+  return !!(e&&!e.eltern);
+};
+const kinderVon=id=>sortiert(aufListe().filter(a=>a.eltern===id&&istUnter(a)));
+const hauptVon=a=>istUnter(a)?S.aufgaben[a.eltern]:null;
+/* In der Listenansicht erbt eine Unteraufgabe ohne eigene Liste die Liste ihrer
+   Hauptaufgabe. Sonst läge „Farbe kaufen" unter „Ohne Liste", während das Thema
+   „Kinderzimmer streichen" in „Geburt" steht - und der Vorrat wäre zerrissen. */
+const listeVon=a=>a.kat||(istUnter(a)?(hauptVon(a).kat||null):null);
+
+/* Aufgeklappt oder nicht ist reiner Bildschirmzustand: er geht niemanden sonst
+   etwas an und wird deshalb weder gespeichert noch abgeglichen. */
+let offeneUnter={};
+function unterKlappen(id){ offeneUnter[id]=!offeneUnter[id]; render(); }
+
+/* Ein Abschnitt bekommt Gruppen statt loser Zeilen.
+   Steht die Hauptaufgabe selbst hier an, ist sie die Zeile; ihre Unteraufgaben
+   hängen aufklappbar darunter. Steht nur ein Kind hier an, kommt die
+   Hauptaufgabe als schmale Kopfzeile mit - eine Unteraufgabe ohne ihren
+   Zusammenhang wäre nicht zu verstehen. Beides zusammen kann nicht eintreten,
+   damit steht jede abhakbare Zeile je Abschnitt genau einmal. */
+function gruppen(passt){
+  const alle=aufListe();
+  const raus=[];
+  sortiert(alle.filter(a=>!istUnter(a))).forEach(a=>{
+    if(passt(a)){ raus.push({haupt:a,eigen:true,treffer:[]}); return; }
+    const treffer=sortiert(alle.filter(k=>k.eltern===a.id&&istUnter(k)&&offen(k)&&passt(k)));
+    if(treffer.length) raus.push({haupt:a,eigen:false,treffer});
+  });
+  return raus;
+}
+/* Zum Zählen und für Sammelaktionen: was tatsächlich abgehakt werden kann.
+   Unteraufgaben zählen mit, sie sind eigene Punkte des Tages. */
+const flach=passt=>sortiert(aufListe().filter(passt));
+
+/* Schnelleingabe versteht "morgen", Wochentage und #liste */
+/* Welche Worte welche Einheit meinen. Beugung inklusive, weil man „alle 3 Wochen"
+   und „alle 3 Monaten" gleichermaßen tippt. */
+const WDH_WORT={tag:"tag",tage:"tag",tagen:"tag",woche:"woche",wochen:"woche",
+  monat:"monat",monate:"monat",monaten:"monat",jahr:"jahr",jahre:"jahr",jahren:"jahr"};
+const WDH_AUS_EINHEIT={tag:"taeglich",woche:"woechentlich",monat:"monatlich",jahr:"jaehrlich"};
+function eingabeDeuten(text){
+  let t=" "+text.trim()+" ", katId=null, wann=null;
+  let wdh=null, wdhZahl=null, wdhEinheit=null, wdhTag=null;
+  const km=t.match(/\s#(\S+)/);
+  if(km){
+    const gesucht=slug(km[1]);
+    const treffer=Object.entries(S.kategorien).find(([id,k])=>slug(k.n).startsWith(gesucht)||id===km[1]);
+    if(treffer){katId=treffer[0];t=t.replace(km[0]," ");}
+  }
+  /* Der Rhythmus wird vor dem Termin gelesen. „alle 2 Wochen" enthält eine Zahl,
+     die die Datumserkennung sonst für einen Tag im Monat hielte. */
+  const am=t.match(/\salle\s+(\d{1,2})\s+(tage?n?|wochen?|monate?n?|jahre?n?)\s/i);
+  if(am&&WDH_WORT[am[2].toLowerCase()]){
+    const zahl=wdhZahlOk(am[1]), e=WDH_WORT[am[2].toLowerCase()];
+    t=t.replace(am[0]," ");
+    if(zahl===1) wdh=WDH_AUS_EINHEIT[e];
+    else if(zahl===2&&e==="tag") wdh="zweitaeglich";
+    else { wdh="eigen"; wdhZahl=zahl; wdhEinheit=e; }
+  }
+  if(!wdh){
+    const einfach=[[/\st(ä|ae)glich\s/i,"taeglich"],[/\sjeden\s+tag\s/i,"taeglich"],
+      [/\sw(ö|oe)chentlich\s/i,"woechentlich"],[/\sjede\s+woche\s/i,"woechentlich"],
+      [/\smonatlich\s/i,"monatlich"],[/\sjeden\s+monat\s/i,"monatlich"],
+      [/\sj(ä|ae)hrlich\s/i,"jaehrlich"],[/\sjedes\s+jahr\s/i,"jaehrlich"]];
+    for(const [re,w] of einfach){ if(re.test(t)){ wdh=w; t=t.replace(re," "); break; } }
+  }
+  /* „jeden Montag" legt zugleich den Wochentag fest. Der Wochentag selbst bleibt
+     stehen - den ersten Termin sucht gleich darunter die Datumserkennung. */
+  if(!wdh){
+    for(let i=0;i<7;i++){
+      const re=new RegExp("\\sjede[nrs]?\\s+(?:"+TAGE[i]+"s?|"+TAGE_K[i]+")\\s","i");
+      if(re.test(t)){ wdh="woechentlich"; wdhTag=i; t=t.replace(re," "+TAGE[i]+" "); break; }
+    }
+  }
+  const worte=[["heute",()=>heute()],["morgen",()=>morgen()],["übermorgen",()=>iso(new Date(Date.now()+2*TAG_MS))],
+    ["uebermorgen",()=>iso(new Date(Date.now()+2*TAG_MS))],["woche",()=>"woche"],["danach",()=>"danach"],["irgendwann",()=>"danach"]];
+  for(const [w,f] of worte){
+    const re=new RegExp("\\s"+w+"\\s","i");
+    if(re.test(t)){wann=f();t=t.replace(re," ");break;}
+  }
+  if(!wann){
+    for(let i=0;i<7;i++){
+      const re=new RegExp("\\s(?:am\\s)?"+TAGE[i]+"\\s|\\s"+TAGE_K[i]+"\\s","i");
+      if(re.test(t)){
+        const heuteIdx=(new Date().getDay()+6)%7;
+        let diff=i-heuteIdx; if(diff<=0)diff+=7;
+        wann=iso(new Date(Date.now()+diff*TAG_MS)); t=t.replace(re," "); break;
+      }
+    }
+  }
+  const dm=t.match(/\s(\d{1,2})\.(\d{1,2})\.?\s/);
+  if(!wann&&dm){
+    const j=new Date().getFullYear();
+    let d=new Date(j,+dm[2]-1,+dm[1],12);
+    if(d<ausIso(heute()))d=new Date(j+1,+dm[2]-1,+dm[1],12);
+    wann=iso(d); t=t.replace(dm[0]," ");
+  }
+  const rest=t.replace(/\s+/g," ").trim();
+  /* Bleibt nach dem Deuten nichts übrig, war das Wort selbst der Text. „Jährlich"
+     als Aufgabenname ist schräg, aber es ist, was dasteht - und eine Aufgabe
+     stillschweigend zu verschlucken wäre schlimmer. */
+  if(!rest) return {text:String(text||"").trim(),katId:null,wann:null,wdh:null,wdhZahl:null,wdhEinheit:null,wdhTag:null};
+  return {text:rest,katId,wann,wdh,wdhZahl,wdhEinheit,wdhTag};
+}
+function aufgabeAnlegen(rohtext,vorgabeWann,vorgabeKat,elternId,vorgabeWdh){
+  const d=eingabeDeuten(rohtext);
+  if(!d.text) return null;
+  /* Genau eine Ebene: hängt die angegebene Hauptaufgabe selbst schon unter
+     etwas, wird die neue Aufgabe deren Geschwister statt ihres Kindes. */
+  let eltern=elternId||null;
+  if(eltern){ const e=S.aufgaben[eltern]; eltern=e?(e.eltern||eltern):null; }
+  const id="a"+id6();
+  const a={t:d.text,wann:d.wann||vorgabeWann||null,kat:d.katId||vorgabeKat||null,
+           eltern,fertig:null,erstellt:Date.now(),pos:naechstePos()};
+  /* Mitgeschriebener Rhythmus schlägt die Auswahl im Blatt - wer tippt, meint es. */
+  const r=d.wdh?d:(vorgabeWdh&&vorgabeWdh.wdh?vorgabeWdh:null);
+  if(r){
+    a.wdh=r.wdh;
+    if(r.wdhZahl) a.wdhZahl=wdhZahlOk(r.wdhZahl);
+    if(r.wdhEinheit) a.wdhEinheit=r.wdhEinheit;
+    if(typeof r.wdhTag==="number") a.wdhTag=r.wdhTag;
+    /* Ein Rhythmus ohne Starttermin hätte keinen Anker: er beginnt heute. */
+    if(!a.wann) a.wann=heute();
+  }
+  /* Der Dublettenhinweis gilt je Ebene: „Anrufen" darf unter zwei Themen stehen. */
+  const doppelt=aufListe().find(x=>!x.fertig&&(x.eltern||null)===eltern&&normText(x.t)===normText(a.t));
+  mut("aufgaben/"+id,a,!doppelt);
+  if(doppelt){
+    const wo=doppelt.wann?(/^\d{4}-/.test(doppelt.wann)?datumText(doppelt.wann):(doppelt.wann==="woche"?"Diese Woche":"Danach")):(doppelt.kat?kat(doppelt.kat).n:"ohne Liste");
+    hinweis("Steht schon offen unter "+wo,"Neue löschen",()=>aufgabeLoeschen(id));
+  }
+  return id;
+}
+/* „Benutzerdefiniert" braucht beim Einschalten eine Vorgabe, mit der man etwas
+   anfangen kann - leer wäre nur ein weiterer Handgriff. */
+function wdhSetzen(id,w){
+  const a=S.aufgaben[id]; if(!a) return;
+  const felder={wdh:w};
+  if(w==="eigen"){
+    felder.wdhZahl=wdhZahlOk(a.wdhZahl||3);
+    felder.wdhEinheit=WDH_EINHEIT[a.wdhEinheit]?a.wdhEinheit:"woche";
+  }
+  aufAendern(id,felder,false); aufgabeOeffnen(id);
+}
+function naechsterTermin(a){
+  const schritt=wdhSchritt(a); if(!schritt) return null;
+  const basis=/^\d{4}-/.test(a.wann||"")?ausIso(a.wann):ausIso(heute());
+  const d=new Date(basis);
+  const weiter=()=>{
+    if(schritt.einheit==="tag") d.setDate(d.getDate()+schritt.zahl);
+    else if(schritt.einheit==="woche") d.setDate(d.getDate()+7*schritt.zahl);
+    else {
+      /* Der 31. darf nicht in den übernächsten Monat rutschen und der 29. Februar
+         nicht ins nächste Jahr: erst den Monatstag merken, dann auf den letzten
+         gültigen Tag des Zielmonats begrenzen. */
+      const tag=d.getDate();
+      d.setDate(1);
+      if(schritt.einheit==="monat") d.setMonth(d.getMonth()+schritt.zahl);
+      else d.setFullYear(d.getFullYear()+schritt.zahl);
+      const letzter=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
+      d.setDate(Math.min(tag,letzter));
+    }
+  };
+  weiter();
+  /* Fester Wochentag schlägt den Rhythmus, sofern einer gewählt wurde */
+  if(schritt.einheit==="woche"&&typeof a.wdhTag==="number"){
+    const abstand=(a.wdhTag-((d.getDay()+6)%7)+7)%7;
+    d.setDate(d.getDate()+abstand);
+  }
+  /* Läge der nächste Termin schon wieder in der Vergangenheit, weiterrücken */
+  let schutz=0;
+  while(iso(d)<heute()&&schutz++<400) weiter();
+  return iso(d);
+}
+function haken(id){
+  const a=S.aufgaben[id]; if(!a) return;
+  if(a.fertig){ aufAendern(id,{fertig:null}); return; }
+  const offeneKinder=kinderVon(id).filter(offen);
+  if(a.wdh){
+    const naechst=naechsterTermin(a);
+    if(naechst){
+      const neuId="a"+id6();
+      mut("aufgaben/"+neuId,{...a,wann:naechst,fertig:null,erstellt:Date.now(),pos:naechstePos()},false);
+      /* Eine wiederkehrende Aufgabe nimmt ihre Punkte mit: die Liste steht beim
+         nächsten Mal wieder offen da. Eigene Termine der Punkte bleiben außen
+         vor, sie lägen sonst allesamt in der Vergangenheit. */
+      kinderVon(id).forEach(k=>{
+        const roh=S.aufgaben[k.id]; if(!roh) return;
+        mut("aufgaben/a"+id6(),{...roh,eltern:neuId,wann:null,fertig:null,erstellt:Date.now(),pos:naechstePos()},false);
+      });
+    }
+  }
+  /* Kurz die Feier zeigen, dann erst neu zeichnen. Der Haken einer
+     Unteraufgabe heißt anders, damit dieselbe Aufgabe an zwei Stellen der Seite
+     nicht zweimal dieselbe Kennung trägt. */
+  const el=document.getElementById("hak_"+id)||document.getElementById("uhak_"+id);
+  if(el&&el.classList){ el.classList.add("feier"); }
+  /* Wer abgehakt hat, wird nur festgehalten, wenn unter „Mehr" ein Name steht.
+     Ohne Namen bleibt die App wie bisher anonym. */
+  const wer=(cfg.name||"").trim()||null;
+  aufAendern(id,{fertig:Date.now(),von:wer},false);
+  /* Wer das Thema abhakt, meint auch dessen Punkte. Rückgängig macht beides. */
+  if(offeneKinder.length){
+    offeneKinder.forEach(k=>aufAendern(k.id,{fertig:Date.now(),von:wer},false));
+    hinweis(offeneKinder.length===1?"Eine Unteraufgabe wurde mit abgehakt"
+      :offeneKinder.length+" Unteraufgaben wurden mit abgehakt","Rückgängig",()=>{
+        aufAendern(id,{fertig:null},false);
+        offeneKinder.forEach(k=>aufAendern(k.id,{fertig:null},false));
+        render();
+      });
+    return;                                    /* hinweis() zeichnet schon neu */
+  }
+  /* War das der letzte offene Punkt, sagt die App das leise. Von selbst
+     abgehakt wird das Thema nicht: oft fehlt noch ein letzter Schritt, und was
+     ungefragt passiert, versteht hinterher niemand. */
+  const oben=hauptVon(a);
+  if(oben&&!oben.fertig&&!kinderVon(a.eltern).some(offen)){
+    hinweis("Alle Unteraufgaben von „"+oben.t.slice(0,26)+"“ sind erledigt","Thema abhaken",()=>haken(a.eltern));
+    return;
+  }
+  setTimeout(render,320);
+}
+/* ---------- Umhängen ---------- */
+/* Aus einer Unteraufgabe wieder eine eigenständige machen. Sie behält alles,
+   was sie hat - nur der Zusammenhang fällt weg. */
+function herausloesen(id){
+  const a=S.aufgaben[id]; if(!a||!a.eltern) return;
+  const vorher=a.eltern;
+  aufAendern(id,{eltern:null},false);
+  closeSheet();
+  hinweis("„"+a.t.slice(0,30)+"“ steht jetzt für sich","Rückgängig",()=>aufAendern(id,{eltern:vorher}));
+}
+/* Der Weg andersherum: eine bestehende Aufgabe unter ein Thema hängen. */
+function unterordnenWaehlen(id){
+  const a=S.aufgaben[id]; if(!a) return;
+  if(kinderVon(id).length){ hinweis("Eine Aufgabe mit eigenen Unteraufgaben kann nicht selbst eine werden."); return; }
+  const kandidaten=sortiert(aufListe().filter(x=>x.id!==id&&!x.fertig&&!istUnter(x)));
+  openSheet(`<div class="sheet-kopf"><h2>Worunter?</h2>
+      <button class="btn btn-ghost btn-s" onclick="aufgabeOeffnen('${id}')" aria-label="Zurück">✕</button></div>
+    <p class="note" style="margin:6px 0 10px">„${esc(a.t.slice(0,50))}“ hängt danach unter der gewählten Aufgabe.</p>
+    ${kandidaten.length?kandidaten.map(x=>`<button class="wahlzeile" onclick="unterordnen('${id}','${x.id}')">
+        ${x.kat?`<i class="punkt" style="background:${kat(x.kat).f}"></i>`:""}${esc(x.t)}
+        <span class="anz">${kinderVon(x.id).length||""}</span></button>`).join("")
+      :`<p class="note">Es gibt keine andere offene Aufgabe.</p>`}
+    <button class="btn btn-wide btn-ghost" style="margin-top:12px" onclick="aufgabeOeffnen('${id}')">Abbrechen</button>`);
+}
+function unterordnen(id,elternId){
+  const a=S.aufgaben[id], e=S.aufgaben[elternId];
+  if(!a||!e||id===elternId||e.eltern||kinderVon(id).length) return;
+  const vorher=a.eltern||null;
+  aufAendern(id,{eltern:elternId},false);
+  offeneUnter[elternId]=true;
+  closeSheet();
+  hinweis("Hängt jetzt unter „"+e.t.slice(0,30)+"“","Rückgängig",()=>aufAendern(id,{eltern:vorher}));
+}
+/* Eine Unteraufgabe anlegen. Aufgeklappt wird sofort, sonst sieht man nicht,
+   wohin das Getippte gegangen ist. */
+function unterAnlegen(elternId,feldId){
+  const el=document.getElementById(feldId); if(!el) return null;
+  const t=el.value; if(!t.trim()) return null;
+  const e=S.aufgaben[elternId]; if(!e) return null;
+  if(e.eltern){ hinweis("Unteraufgaben gibt es genau eine Ebene tief."); return null; }
+  el.value="";
+  offeneUnter[elternId]=true;
+  const neu=aufgabeAnlegen(t,null,null,elternId);
+  const feld=document.getElementById(feldId); if(feld&&feld.focus)feld.focus();
+  return neu;
+}
+function verschieben(id,wann){ aufAendern(id,{wann}); }
+function umEinenTag(id){
+  const a=S.aufgaben[id]; if(!a) return;
+  const basis=/^\d{4}-/.test(a.wann||"")?ausIso(a.wann):ausIso(heute());
+  basis.setDate(basis.getDate()+1);
+  verschieben(id,iso(basis));
+}
+/* Reihenfolge: die Positionen zweier Nachbarn tauschen */
+function posTausch(idA,idB){
+  const a=S.aufgaben[idA], b=S.aufgaben[idB]; if(!a||!b) return;
+  const pa=a.pos||a.erstellt||0, pb=b.pos||b.erstellt||0;
+  aufAendern(idA,{pos:pb},false);
+  aufAendern(idB,{pos:pa});
+}
+function aufgabeLoeschenFragen(id,ausDialog){
+  const a=S.aufgaben[id]; if(!a) return;
+  const n=kinderVon(id).length;
+  bestaetigen("Aufgabe löschen?","„"+a.t.slice(0,60)+(a.t.length>60?"…":"")+"“"
+    +(n?" - samt "+n+(n===1?" Unteraufgabe":" Unteraufgaben"):""),"Löschen",()=>aufgabeLoeschen(id));
+}
+function aufgabeLoeschen(id){
+  const kopie=S.aufgaben[id]; if(!kopie) return;
+  /* Unteraufgaben ohne ihre Hauptaufgabe wären Waisen: sie gehen mit und kommen
+     mit zurück. */
+  const kinder=kinderVon(id).map(k=>({id:k.id,daten:S.aufgaben[k.id]}));
+  kinder.forEach(k=>mut("aufgaben/"+k.id,null,false));
+  mut("aufgaben/"+id,null,false);
+  /* Beim Zurückholen ein frischer Stempel: sonst wäre der wiederhergestellte
+     Eintrag älter als sein eigener Grabstein und flöge gleich wieder hinaus. */
+  hinweis("„"+kopie.t.slice(0,34)+(kopie.t.length>34?"…":"")+"“ gelöscht"
+      +(kinder.length?" samt "+kinder.length+(kinder.length===1?" Unteraufgabe":" Unteraufgaben"):""),
+    "Rückgängig",()=>{
+      mut("aufgaben/"+id,{...kopie,ts:Date.now()},false);
+      kinder.forEach(k=>mut("aufgaben/"+k.id,{...k.daten,ts:Date.now()},false));
+      render();
+    });
+}
+/* Aus dem Blatt der Hauptaufgabe heraus: ohne Rückfrage, dafür mit Rücknahme -
+   ein einzelner Punkt ist kein Fall für einen Bestätigungsdialog. */
+function unterLoeschen(elternId,id){ aufgabeLoeschen(id); aufgabeOeffnen(elternId); }
+
+/* Was gehört in welchen Topf? */
+function topfHeute(){
+  const h=heute();
+  const heuteAn=a=>offen(a)&&a.wann===h;
+  const spaet=a=>offen(a)&&a.wann&&a.wann<h&&/^\d{4}-/.test(a.wann);
+  return {
+    faellig: gruppen(heuteAn),
+    ueberfaellig: gruppen(spaet),
+    fertig: aufListe().filter(istHeuteFertig).sort((a,b)=>b.fertig-a.fertig),
+    /* Gruppen sind zum Zeigen da, die flachen Listen zum Zählen und für
+       „Alle auf heute". Eine Kopfzeile ist keine Aufgabe und zählt nicht mit. */
+    faelligFlach: flach(heuteAn),
+    ueberFlach: flach(spaet)
+  };
+}
+
+/* ===== Ziehen und Ablegen =====
+   Vier Dinge haben das Ziehen bisher unberechenbar gemacht, alle vier sind hier
+   behoben:
+   1. Jede Berührung des Griffs war sofort ein Zug. Ein Antippen beim Scrollen
+      hat dadurch die Reihenfolge verändert. Jetzt gilt erst als Zug, was sich
+      auch bewegt - acht Pixel weit.
+   2. Die Bewegung hing am Griff. Rutschte der Finger schneller als das Bild
+      nachkam, ging der Zug verloren. Jetzt hört das Fenster mit.
+   3. Ein Neuzeichnen mitten im Zug - etwa weil eine Meldung ausläuft oder das
+      andere Gerät etwas schickt - hat die gezogene Zeile unter dem Finger
+      ausgetauscht. Während eines Zugs wird nicht mehr gezeichnet, das
+      Versäumte danach nachgeholt.
+   4. Der Zielplatz wurde an der Fingerspitze gemessen. Wo man die Zeile
+      angefasst hat, verschob damit das Ergebnis. Jetzt zählt die Mitte der
+      gezogenen Zeile.
+   Dazu neu: am Bildrand rollt die Liste mit, die Nachbarn machen sichtbar Platz,
+   und Escape bricht ab. */
+const DND_SCHWELLE=8;      /* so viele Pixel Weg, bevor aus Berühren ein Ziehen wird */
+const DND_RAND=76;         /* ab diesem Abstand zum Bildrand rollt die Liste mit */
+const DND_TEMPO=16;        /* höchstens so viele Pixel je Bild */
+let dndZustand=null;       /* der laufende Zug, sonst null */
+let dndSperre=false;       /* solange gezogen wird: nicht neu zeichnen */
+let dndNachholen=false;    /* ein unterdrücktes Neuzeichnen wartet */
+let dndKlickSperre=0;      /* der Klick unmittelbar nach dem Loslassen zählt nicht */
+
+function dndGriff(ev,containerId,art){
+  if(dndZustand) dndAufraeumen();                       /* ein hängengebliebener Zug endet hier */
+  if(ev.button&&ev.button!==0) return;                  /* nur die linke Taste */
+  const box=document.getElementById(containerId); if(!box) return;
+  const zeile=elternMit(ev.currentTarget,"data-dnd"); if(!zeile) return;
+  const kinder=[...box.children].filter(k=>k.getAttribute&&k.getAttribute("data-dnd"));
+  const index=kinder.indexOf(zeile); if(index<0) return;
+  if(ev.preventDefault) ev.preventDefault();
+  dndZustand={art,box,zeile,kinder,index,ziel:index,aktiv:false,
+    griff:ev.currentTarget, pid:ev.pointerId, rollen:0,
+    startX:ev.clientX, startSeite:ev.clientY+versatzY(),
+    zeigerX:ev.clientX, zeigerY:ev.clientY,
+    rects:null, schritt:0, zone:null, dropWann:null};
+  addEventListener("pointermove",dndBewegen,{passive:false});
+  addEventListener("pointerup",dndLoslassen,true);
+  addEventListener("pointercancel",dndAbbrechen,true);
+  addEventListener("keydown",dndTaste,true);
+}
+const versatzY=()=>(typeof scrollY==="number"?scrollY:0);
+/* Nach oben suchen, aber begrenzt - oberhalb des Körpers gibt es kein getAttribute mehr */
+function elternMit(el,attr,tiefe=12){
+  let n=el, i=0;
+  while(n&&typeof n.getAttribute==="function"&&!n.getAttribute(attr)&&i++<tiefe) n=n.parentNode;
+  return (n&&typeof n.getAttribute==="function"&&n.getAttribute(attr))?n:null;
+}
+function dropZoneAn(x,y){
+  if(!document.elementFromPoint) return null;
+  const el=document.elementFromPoint(x,y);
+  return el?elternMit(el,"data-drop"):null;
+}
+/* Erst hier wird gemessen: bis zur Schwelle kann sich das Bild noch bewegen.
+   Gemessen wird in Seitenkoordinaten, damit Mitrollen nichts verzerrt. */
+function dndStarten(){
+  const z=dndZustand; if(!z||z.aktiv) return;
+  const oben=versatzY();
+  z.rects=z.kinder.map(k=>{
+    const r=k.getBoundingClientRect();
+    return {top:r.top+oben, hoehe:r.height, mitte:r.top+oben+r.height/2};
+  });
+  const eigen=z.rects[z.index];
+  /* Der Schritt ist die Höhe der Zeile samt Abstand zur nächsten - so weit
+     rücken die Nachbarn, wenn sie Platz machen. */
+  const luecke=z.rects.length>1?Math.max(0,z.rects[1].top-(z.rects[0].top+z.rects[0].hoehe)):0;
+  z.schritt=eigen.hoehe+luecke;
+  z.aktiv=true; dndSperre=true; dndNachholen=false;
+  z.zeile.classList.add("zieht");
+  z.kinder.forEach((k,i)=>{ if(i!==z.index) k.classList.add("dnd-weicht"); });
+  if(document.body&&document.body.classList) document.body.classList.add("dnd-laeuft");
+  try{ z.griff.setPointerCapture(z.pid); }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+  dndRollen();
+}
+function dndBewegen(ev){
+  const z=dndZustand; if(!z) return;
+  z.zeigerX=ev.clientX; z.zeigerY=ev.clientY;
+  if(!z.aktiv){
+    const weg=Math.max(Math.abs(ev.clientY+versatzY()-z.startSeite),Math.abs(ev.clientX-z.startX));
+    if(weg<DND_SCHWELLE) return;
+    dndStarten();
+  }
+  if(ev.cancelable&&ev.preventDefault) ev.preventDefault();
+  dndZeichnen();
+}
+function dndZeichnen(){
+  const z=dndZustand; if(!z||!z.aktiv) return;
+  const dy=z.zeigerY+versatzY()-z.startSeite;
+  z.zeile.style.transform="translateY("+dy+"px)";
+  if(z.art==="aufgabe") dndZonePruefen();
+  /* Zielplatz aus der Mitte der gezogenen Zeile: wo der Finger sie gepackt hat,
+     darf das Ergebnis nicht verschieben.
+     Verglichen wird mit den Mitten, die die Nachbarn während des Zugs
+     tatsächlich haben - alles unterhalb der gezogenen Zeile ist um eine Zeile
+     aufgerückt, weil deren Platz ja frei ist. Ohne diese Verrechnung landete
+     eine nach unten gezogene Zeile stets eine Stelle zu früh. */
+  const mitte=z.rects[z.index].mitte+dy;
+  let ziel=0;
+  z.kinder.forEach((k,i)=>{
+    if(i===z.index) return;
+    const m=i>z.index?z.rects[i].mitte-z.schritt:z.rects[i].mitte;
+    if(m<mitte) ziel++;
+  });
+  if(ziel===z.ziel) return;
+  z.ziel=ziel;
+  dndLueckeZeigen();
+}
+/* Die Nachbarn zwischen alter und neuer Position rücken um eine Zeile weiter -
+   die Lücke wandert sichtbar mit, statt nur als Strich zu erscheinen. */
+function dndLueckeZeigen(){
+  const z=dndZustand; if(!z) return;
+  z.kinder.forEach((k,i)=>{
+    if(i===z.index) return;
+    let v=0;
+    if(i>z.index&&i<=z.ziel) v=-z.schritt;
+    else if(i<z.index&&i>=z.ziel) v=z.schritt;
+    k.style.transform=v?"translateY("+v+"px)":"";
+  });
+}
+function dndZonePruefen(){
+  const z=dndZustand; if(!z) return;
+  const zone=dropZoneAn(z.zeigerX,z.zeigerY);
+  const eigen=S.aufgaben[z.zeile.getAttribute("data-dnd")];
+  const wann=zone?zone.getAttribute("data-drop"):null;
+  /* Im eigenen Kasten wird sortiert, nicht abgelegt. Die Ablegezonen der
+     Ansicht liegen um die Kästen herum - ohne diese Unterscheidung hätte eine
+     Unteraufgabe beim bloßen Umsortieren den Termin des Abschnitts übernommen,
+     in dem ihre Hauptaufgabe gerade steht. */
+  const imEigenen=!!(zone&&z.box&&(zone===z.box||(typeof zone.contains==="function"&&zone.contains(z.box))));
+  const fremd=!!(zone&&eigen&&!imEigenen&&wann!==(eigen.wann||""));
+  const neu=fremd?zone:null;
+  if(z.zone&&z.zone!==neu) z.zone.classList.remove("drop-an");
+  if(neu&&neu!==z.zone) neu.classList.add("drop-an");
+  z.zone=neu; z.dropWann=fremd?wann:null;
+}
+/* Am oberen und unteren Rand rollt die Liste mit, sonst kommt eine Aufgabe nie
+   weiter als einen Bildschirm weit. */
+function dndRollen(){
+  const z=dndZustand; if(!z||!z.aktiv) return;
+  if(typeof requestAnimationFrame!=="function") return;
+  const hoehe=(typeof innerHeight==="number"?innerHeight:0)||600;
+  let d=0;
+  if(z.zeigerY<DND_RAND) d=-Math.ceil((DND_RAND-z.zeigerY)/DND_RAND*DND_TEMPO);
+  else if(z.zeigerY>hoehe-DND_RAND) d=Math.ceil((z.zeigerY-(hoehe-DND_RAND))/DND_RAND*DND_TEMPO);
+  if(d&&typeof scrollBy==="function"){ scrollBy(0,d); dndZeichnen(); }
+  z.rollen=requestAnimationFrame(dndRollen);
+}
+function dndTaste(ev){ if(ev&&ev.key==="Escape") dndAbbrechen(); }
+function dndAbbrechen(){
+  const war=!!(dndZustand&&dndZustand.aktiv);
+  dndAufraeumen();
+  if(war) render();
+}
+/* Alles zurück auf Anfang - wird aus jedem Ende heraus aufgerufen, damit keine
+   Klasse, kein Zuhörer und kein Bildlauf hängen bleibt. */
+function dndAufraeumen(){
+  const z=dndZustand; if(!z) return;
+  dndZustand=null;
+  removeEventListener("pointermove",dndBewegen);
+  removeEventListener("pointerup",dndLoslassen,true);
+  removeEventListener("pointercancel",dndAbbrechen,true);
+  removeEventListener("keydown",dndTaste,true);
+  if(z.rollen&&typeof cancelAnimationFrame==="function") cancelAnimationFrame(z.rollen);
+  try{ z.griff.releasePointerCapture(z.pid); }catch(e){}
+  z.zeile.style.transform="";
+  z.zeile.classList.remove("zieht");
+  z.kinder.forEach(k=>{ k.classList.remove("dnd-weicht"); k.style.transform=""; });
+  if(z.zone) z.zone.classList.remove("drop-an");
+  if(document.body&&document.body.classList) document.body.classList.remove("dnd-laeuft");
+  dndSperre=false;
+  if(dndNachholen){ dndNachholen=false; render(); }
+}
+function dndLoslassen(ev){
+  const z=dndZustand; if(!z) return;
+  if(!z.aktiv){ dndAufraeumen(); return; }          /* nur berührt, nicht gezogen */
+  if(ev&&ev.cancelable&&ev.preventDefault) ev.preventDefault();
+  const art=z.art, index=z.index, ziel=z.ziel, dropWann=z.dropWann;
+  const id=z.zeile.getAttribute("data-dnd");
+  const ids=z.kinder.map(k=>k.getAttribute("data-dnd"));
+  dndKlickSperre=Date.now()+350;
+  dndAufraeumen();
+  /* In eine fremde Ablegezone gezogen: Termin ändern statt umsortieren */
+  if(art==="aufgabe"&&dropWann!=null){
+    const a=S.aufgaben[id];
+    if(a){
+      const vorher=a.wann;
+      verschieben(id,dropWann||null);
+      hinweis(a.t.slice(0,40)+" → "+(dropWann?datumText(dropWann):"ohne Termin"),
+              "Rückgängig",()=>aufAendern(id,{wann:vorher}));
+      return;
+    }
+  }
+  if(index===ziel){ render(); return; }              /* wieder am selben Platz */
+  const gezogen=ids.splice(index,1)[0];
+  ids.splice(ziel,0,gezogen);
+  dndUebernehmen(ids,art);
+}
+/* Ein Klick, der aus einem Zug hervorgeht, darf die Zeile nicht auch noch
+   öffnen. Genau einer wird geschluckt, und nur direkt nach dem Loslassen. */
+if(typeof addEventListener!=="undefined") addEventListener("click",ev=>{
+  if(!dndKlickSperre) return;
+  const frisch=Date.now()<dndKlickSperre;
+  dndKlickSperre=0;
+  if(!frisch) return;
+  if(ev.stopPropagation) ev.stopPropagation();
+  if(ev.preventDefault) ev.preventDefault();
+},true);
+
+/* Neue Reihenfolge festschreiben: gleichmäßige Abstände, damit später Platz zum Einschieben bleibt */
+function dndUebernehmen(ids,art){
+  const feld=art==="notiz"?"notizen":"aufgaben";
+  const folge=art==="notiz"?notizFolgeGlobal(ids):ids;
+  const jetzt=Date.now(), start=jetzt*100;
+  const geaendert=[];
+  folge.forEach((id,i)=>{
+    const e=S[feld][id]; if(!e) return;
+    const pos=start+i*10;
+    if(e.pos===pos) return;
+    setPfad(S,feld+"/"+id,{...e,pos,ts:jetzt});
+    geaendert.push(id);
+  });
+  if(art==="notiz"&&(!S.einst||S.einst.notizSort!=="eigen")){
+    setPfad(S,"einst/notizSort","eigen"); senden("einst/notizSort","eigen");
+  }
+  schreibenLokal();
+  geaendert.forEach(id=>senden(feld+"/"+id,S[feld][id]));
+  render();
+  /* Wurde im Blatt sortiert, zeigt render() nur die Seite dahinter neu.
+     Das Blatt selbst stünde sonst noch in der alten Reihenfolge da. */
+  if(offenAuf&&S.aufgaben[offenAuf]&&document.getElementById("sheet")
+     &&document.getElementById("sheet").innerHTML) aufgabeOeffnen(offenAuf);
+}
+/* Notizen stehen bei zeitlicher Sortierung in mehreren Kästen. Damit die neue
+   Ordnung auch global stimmt, wird die sichtbare Gesamtreihenfolge genommen und
+   nur der bewegte Abschnitt darin ersetzt - Platz für Platz. */
+function notizFolgeGlobal(ids){
+  if(!document.querySelectorAll) return ids;
+  const alle=[...document.querySelectorAll(".notizreihe[data-dnd]")].map(k=>k.getAttribute("data-dnd"));
+  if(!alle.length) return ids;
+  const drin=new Set(ids);
+  let i=0;
+  return alle.map(x=>drin.has(x)?(i<ids.length?ids[i++]:x):x);
+}
+const GRIFF='<svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/></svg>';
+
+/* ===== Rückfrage vor dem Löschen ===== */
+let bestaetigungFn=null;
+function bestaetigen(frage,erklaerung,knopf,fn){
+  bestaetigungFn=fn;
+  openSheet(`<div class="sheet-kopf"><h2>${esc(frage)}</h2></div>
+    ${erklaerung?`<p class="note" style="margin:2px 0 14px">${esc(erklaerung)}</p>`:""}
+    <div class="row-btns">
+      <button class="btn" style="flex:1" onclick="bestaetigungAb()">Abbrechen</button>
+      <button class="btn btn-primary" style="flex:1;background:var(--rot);border-color:var(--rot)" onclick="bestaetigungJa()">${esc(knopf)}</button>
+    </div>`);
+}
+function bestaetigungJa(){ const f=bestaetigungFn; bestaetigungFn=null; offenAuf=null; document.getElementById("sheet").innerHTML=""; document.body.style.overflow=""; if(f)f(); }
+function bestaetigungAb(){ bestaetigungFn=null; closeSheet(); }
+
+/* ===== Ansichten: Heute, Woche, Listen ===== */
+
+const ICON_STIFT='<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l4 4"/></svg>';
+const ICON_WEG='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>';
+const ICON_KOPIE='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>';
+const ICON_TEILEN='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
+const ICON_FERTIG='<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+const ICON_UNTER='<svg viewBox="0 0 24 24"><path d="M7 4v9a3 3 0 0 0 3 3h8"/><path d="M15 13l3 3-3 3"/></svg>';
+const ICON_LOESEN='<svg viewBox="0 0 24 24"><path d="M5 4v16"/><path d="M9 12h10"/><path d="M15 8l4 4-4 4"/></svg>';
+const ICON_UNTERHAENGEN='<svg viewBox="0 0 24 24"><path d="M19 4v16"/><path d="M15 12H5"/><path d="M9 8l-4 4 4 4"/></svg>';
+const ICON_WOCHE_VOR='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M11 14.5l3 2.5-3 2.5"/></svg>';
+const ICON_WDH='<svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 13.7-5.7L20 7"/><path d="M20 4v3h-3"/><path d="M20 13a8 8 0 0 1-13.7 5.7L4 17"/><path d="M4 20v-3h3"/></svg>';
+
+function aufZeile(a,opt={}){
+  const k=a.kat?kat(a.kat):null;
+  const h=heute();
+  const spaet=!a.fertig&&a.wann&&/^\d{4}-/.test(a.wann)&&a.wann<h;
+  const meta=[];
+  if(k) meta.push(`<span class="mini"><i class="punkt" style="background:${k.f}"></i> ${esc(k.n)}</span>`);
+  if(opt.datum&&a.wann){
+    if(a.wann==="woche") meta.push(`<span class="mini">Diese Woche</span>`);
+    else if(a.wann==="danach") meta.push(`<span class="mini">Danach</span>`);
+    else meta.push(`<span class="mini ${spaet?"spaet":""}">${spaet?"seit ":""}${datumText(a.wann)}</span>`);
+  }
+  if(a.wdh) meta.push(`<span class="mini">${esc(wdhText(a))}</span>`);
+  /* Was lange ohne Termin im Vorrat liegt, sagt das leise selbst -
+     die ruhige Variante einer Erinnerung, ganz ohne Benachrichtigung. */
+  if(!a.fertig&&!a.wann&&a.erstellt){
+    const tage=Math.floor((Date.now()-a.erstellt)/TAG_MS);
+    if(tage>=LIEGT_AB) meta.push(`<span class="mini liegt">liegt seit ${tage} Tagen</span>`);
+  }
+  if(a.fertig&&a.von) meta.push(`<span class="mini">✓ ${esc(a.von)}</span>`);
+  /* Steht eine Unteraufgabe einmal für sich - in der Suche, im Erledigten, im
+     Wochentopf -, gehört ihr Zusammenhang an die Zeile. */
+  const oben=hauptVon(a);
+  if(oben&&!opt.ohneEltern) meta.push(`<span class="mini">↳ ${esc(oben.t.slice(0,40))}</span>`);
+  /* Der Fortschritt ist zugleich der Schalter: ein Tipp klappt die Punkte auf. */
+  const kinder=opt.ohneKinder?[]:kinderVon(a.id);
+  const offK=kinder.filter(offen).length;
+  const auf=!!offeneUnter[a.id];
+  if(kinder.length) meta.push(`<button class="ufort ${offK?"":"voll"}" aria-expanded="${auf}"
+      aria-label="Unteraufgaben ${auf?"zuklappen":"aufklappen"}"
+      onclick="event.stopPropagation();unterKlappen('${a.id}')"><span class="pf">▸</span>${kinder.length-offK}/${kinder.length}</button>`);
+  /* Der Griff ist immer da - Ziehen soll ohne Umschalten funktionieren.
+     Die ganze Zeile öffnet die Bearbeitung; Haken und Griff halten das Ereignis auf. */
+  const griff=opt.sort?`<button class="griff" onpointerdown="dndGriff(event,'${opt.box}','aufgabe')" onclick="event.stopPropagation()" aria-label="Verschieben">${GRIFF}</button>`:"";
+  /* Der häufigste Handgriff des Tages - aus dem Vorrat oder aus dem Überfälligen
+     in den Tag - soll ein Tipp sein, nicht drei. */
+  const schnellZiel=opt.schnell&&!a.fertig
+    ? `<div class="zeilentakt">
+         ${a.wann!==h?`<button class="ztakt" onclick="event.stopPropagation();verschieben('${a.id}','${h}')" aria-label="Auf heute">Heute</button>`:""}
+         ${a.wann!==morgen()?`<button class="ztakt" onclick="event.stopPropagation();verschieben('${a.id}','${morgen()}')" aria-label="Auf morgen">Morgen</button>`:""}
+       </div>`
+    : "";
+  /* Die Kennung des Kastens hängt an der Aufgabe, nicht an einem Zähler: nur so
+     findet das Eingabefeld nach dem Neuzeichnen den Fokus wieder. Je Ansicht
+     steht eine Hauptaufgabe genau einmal, doppelt kann die Kennung nicht werden. */
+  const ubox="ubox_"+a.id;
+  const unterBlock=(kinder.length&&auf)
+    ? `<div class="unter" id="${ubox}">${kinder.map(u=>unterZeile(u,ubox)).join("")}</div>
+       <div class="uneu">
+         <input type="text" id="un_${a.id}" placeholder="Unteraufgabe …" onclick="event.stopPropagation()"
+           onkeydown="event.stopPropagation();if(event.key==='Enter')unterAnlegen('${a.id}','un_${a.id}')">
+         <button class="btn" onclick="event.stopPropagation();unterAnlegen('${a.id}','un_${a.id}')" aria-label="Unteraufgabe anlegen">+</button></div>`
+    : "";
+  return `<div class="auf ${a.fertig?"fertig":""} ${spaet&&!a.fertig?"ueber":""} ${unterBlock?"aufgeklappt":""}" data-dnd="${a.id}" onclick="aufgabeOeffnen('${a.id}')">
+    <button class="hak" id="hak_${a.id}" onclick="event.stopPropagation();haken('${a.id}')" aria-label="${a.fertig?"Wieder öffnen":"Erledigt"}">
+      <svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></button>
+    <div class="auf-txt">${esc(a.t)}
+      ${meta.length?`<div class="auf-meta">${meta.join("")}</div>`:""}
+      ${a.notiz?`<div class="auf-notiz">${esc(a.notiz)}</div>`:""}
+      ${schnellZiel}${unterBlock}</div>
+    ${griff}
+  </div>`;
+}
+/* Die Unteraufgabe in der aufgeklappten Zeile: schmaler als eine Aufgabenzeile,
+   aber mit allem, was man im Vorbeigehen braucht - Haken, Termin, Liste, Griff.
+   Alles Weitere steht in ihrem eigenen Blatt, das ein Tipp öffnet. */
+function unterZeile(u,box){
+  const k=u.kat?kat(u.kat):null;
+  const h=heute();
+  const spaet=!u.fertig&&u.wann&&/^\d{4}-/.test(u.wann)&&u.wann<h;
+  const meta=[];
+  if(k) meta.push(`<span class="mini"><i class="punkt" style="background:${k.f}"></i> ${esc(k.n)}</span>`);
+  if(u.wann) meta.push(`<span class="mini ${spaet?"spaet":""}">${
+    u.wann==="woche"?"Diese Woche":u.wann==="danach"?"Danach":(spaet?"seit ":"")+datumText(u.wann)}</span>`);
+  if(u.wdh) meta.push(`<span class="mini">${esc(wdhText(u))}</span>`);
+  if(u.notiz) meta.push(`<span class="mini">Notiz</span>`);
+  return `<div class="uzeile ${u.fertig?"fertig":""}" data-dnd="${u.id}" onclick="event.stopPropagation();aufgabeOeffnen('${u.id}')">
+    <button class="uhak" id="uhak_${u.id}" onclick="event.stopPropagation();haken('${u.id}')" aria-label="${u.fertig?"Wieder öffnen":"Erledigt"}">
+      <svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></button>
+    <div class="utxt">${esc(u.t)}${meta.length?`<div class="auf-meta">${meta.join("")}</div>`:""}</div>
+    <button class="ugriff" onpointerdown="dndGriff(event,'${box}','aufgabe')" onclick="event.stopPropagation()" aria-label="Verschieben">${GRIFF}</button>
+  </div>`;
+}
+/* Eine Liste mit optionalen Sortierpfeilen ausgeben */
+let boxZaehler=0;
+function aufListeHtml(liste,opt={}){
+  const box="box"+(++boxZaehler);
+  const zieh=liste.length>0;
+  return `<div id="${box}">`+liste.map(a=>aufZeile(a,{...opt,sort:zieh,box})).join("")+`</div>`;
+}
+/* Der frühere Knopf „Sortieren“ ist entfallen: gezogen wird immer. */
+
+/* Aus Gruppen wird Html. Zuerst die Hauptaufgaben, die selbst hier anstehen, in
+   einem gemeinsamen Kasten - dort lässt sich umsortieren wie bisher. Danach je
+   Kopfzeile ein eigener Kasten: quer über zwei Themen zu ziehen ergäbe keine
+   Reihenfolge, die irgendwo hinführt. */
+function gruppenHtml(liste,opt={}){
+  const eigene=liste.filter(g=>g.eigen).map(g=>g.haupt);
+  const kopfzeilen=liste.filter(g=>!g.eigen);
+  return (eigene.length?aufListeHtml(eigene,opt):"")
+    + kopfzeilen.map(g=>{
+        const offK=kinderVon(g.haupt.id).filter(offen).length;
+        return `<div class="ukopf">${ICON_UNTER}
+            <button onclick="aufgabeOeffnen('${g.haupt.id}')">${esc(g.haupt.t)}</button>
+            <span class="zahl">${g.treffer.length} von ${offK} offenen</span></div>`
+          + aufListeHtml(g.treffer,{...opt,ohneEltern:true});
+      }).join("");
+}
+
+function schnellFeld(vorgabeWann,vorgabeKat){
+  return `<div class="schnell">
+    <input type="text" id="neu" placeholder="Aufgabe eintippen …"
+      onkeydown="if(event.key==='Enter'){neuAnlegen('${vorgabeWann||""}','${vorgabeKat||""}')}">
+    <button class="btn btn-primary" onclick="neuAnlegen('${vorgabeWann||""}','${vorgabeKat||""}')">+</button></div>
+    <p class="note" style="margin:0 0 12px">„morgen“, „Freitag“, „14.9.“, „#Geburt“, „jährlich“ oder „alle 3 Wochen“ mitschreiben - das wird direkt übernommen.</p>`;
+}
+/* Das Eingabefeld wird ausdrücklich benannt. Vorher hieß es überall „neu": lag
+   hinter einem geöffneten Blatt eine Seite, die ebenfalls ein „neu" enthielt,
+   fand die App das verdeckte Feld dahinter zuerst. Der Fokus landete hinten,
+   das Getippte landete hinten, und das Blatt legte gar nichts an. */
+function neuAnlegen(wann,katId,feldId){
+  const el=document.getElementById(feldId||"neu"); if(!el) return;
+  const t=el.value; if(!t.trim()) return;
+  el.value="";
+  aufgabeAnlegen(t,wann||null,katId||null);
+  /* Fokus zurückholen, damit man mehrere Aufgaben am Stück eintippen kann */
+  const neu=document.getElementById(feldId||"neu"); if(neu&&neu.focus)neu.focus();
+}
+
+/* ---------- Schnelleingabe in Daumenreichweite ----------
+   Dasselbe Feld wie oben auf „Heute", nur erreichbar ohne die Hand zu wechseln.
+   Auf der Notizansicht legt derselbe Knopf eine Notiz an - das ist dort das,
+   was man erwartet. Nach dem Anlegen bleibt das Fenster offen, damit mehrere
+   Dinge am Stück hineingehen. */
+let schnellWohin="heute", schnellWdh="";
+const SCHNELL_ZIELE=[["heute","Heute"],["morgen","Morgen"],["woche","Diese Woche"],["sammeln","Nur sammeln"]];
+/* Die vier gebräuchlichen Rhythmen direkt beim Anlegen. Alles Feinere - „alle 3
+   Wochen" - schreibt man mit oder stellt es hinterher im Blatt ein. */
+const SCHNELL_WDH=[["","Einmal"],["taeglich","Täglich"],["woechentlich","Wöchentlich"],
+  ["monatlich","Monatlich"],["jaehrlich","Jährlich"]];
+function daumenKnopf(){
+  if(tab==="notizen") return notizAnlegen();
+  schnellOeffnen();
+}
+function schnellOeffnen(){
+  const koerper=()=>`<div class="sheet-kopf"><h2>Schnell eintragen</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+    <div class="schnell" style="margin-top:8px">
+      <input type="text" id="schnellfeld" placeholder="Aufgabe eintippen …"
+        onkeydown="if(event.key==='Enter')schnellAnlegen()">
+      <button class="btn btn-primary" onclick="schnellAnlegen()">+</button></div>
+    <div class="chips" style="padding-bottom:4px">
+      ${SCHNELL_ZIELE.map(([w,l])=>`<button class="chip" aria-pressed="${schnellWohin===w}"
+        onclick="schnellZiel(this,'${w}')">${l}</button>`).join("")}</div>
+    <div class="chips" style="padding-bottom:4px">
+      ${SCHNELL_WDH.map(([w,l])=>`<button class="chip" aria-pressed="${schnellWdh===w}"
+        onclick="schnellRhythmus(this,'${w}')">${l}</button>`).join("")}</div>
+    <p class="note" style="margin-top:10px">„morgen", „Freitag", „14.9.", „#Geburt", „alle 3 Wochen" oder „jeden Montag" mitschreiben, das schlägt die Auswahl hier.</p>
+    <button class="btn btn-primary btn-wide fertig-knopf" onclick="closeSheet()">Fertig</button>`;
+  openSheet(koerper(),true);
+  setTimeout(()=>{const e=document.getElementById("schnellfeld"); if(e&&e.focus)e.focus();},60);
+}
+/* Nur die Auswahl umschalten, nicht das ganze Blatt neu bauen: sonst war das
+   halb Getippte weg, sobald man das Ziel gewechselt hat. */
+function schnellZiel(el,wohin){
+  schnellWohin=wohin;
+  schnellReihe(el);
+}
+function schnellRhythmus(el,w){
+  schnellWdh=w;
+  schnellReihe(el);
+}
+function schnellReihe(el){
+  const reihe=el&&el.parentNode;
+  if(reihe&&reihe.querySelectorAll) reihe.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===el)));
+  const f=document.getElementById("schnellfeld"); if(f&&f.focus)f.focus();
+}
+function schnellAnlegen(){
+  const el=document.getElementById("schnellfeld"); if(!el) return;
+  const t=el.value; if(!t.trim()) return;
+  el.value="";
+  const wann=schnellWohin==="heute"?heute():schnellWohin==="morgen"?morgen():schnellWohin==="woche"?"woche":null;
+  aufgabeAnlegen(t,wann,null,null,schnellWdh?{wdh:schnellWdh}:null);
+  hinweis(schnellWdh?"Eingetragen, wiederholt sich "+WDH[schnellWdh].toLowerCase()+".":"Eingetragen.");
+  const neu=document.getElementById("schnellfeld"); if(neu&&neu.focus)neu.focus();
+}
+
+/* ---------- Heute: schneller Zugriff auf Notizen ---------- */
+function heuteNotizen(){
+  const alle=Object.entries(S.notizen||{}).map(([id,n])=>({...n,id})).filter(n=>!n.archiv);
+  if(!alle.length) return "";
+  const zeit=n=>Math.max(n.geoeffnet||0,n.geaendert||0,n.erstellt||0);
+  const oben=alle.filter(n=>n.oben).sort((a,b)=>zeit(b)-zeit(a));
+  const rest=alle.filter(n=>!n.oben).sort((a,b)=>zeit(b)-zeit(a));
+  const liste=oben.concat(rest).slice(0,5);
+  return `<div class="sect"><h2>Notizen</h2><span class="zahl">${oben.length?oben.length+" angeheftet":"zuletzt genutzt"}</span>
+      <button class="btn btn-s" onclick="go('notizen')">Alle</button></div>
+    <div class="notizspur">${liste.map(n=>{
+      const k=n.kat?kat(n.kat):null;
+      return `<button class="nspur" onclick="notizOeffnen('${n.id}')" style="border-left-color:${k?k.f:"var(--line-2)"}">
+        <b>${n.oben?'<span style="color:var(--akz)">▲ </span>':""}${esc(n.titel||"Ohne Titel")}</b>
+        <span>${esc(textAus(n.html).slice(0,70)||"Leer")}</span></button>`;}).join("")}</div>`;
+}
+
+/* ---------- Heute: was diese Woche noch ansteht ----------
+   Der Topf „Diese Woche, ohne festen Tag" lebte bisher nur in der Wochenansicht.
+   Wer morgens auf „Heute" schaut, hat ihn dadurch nie gesehen. */
+function wochenTopf(){
+  const liste=flach(a=>!a.fertig&&a.wann==="woche");
+  if(!liste.length) return "";
+  const zeigen=liste.slice(0,3), rest=liste.length-zeigen.length;
+  return `<div class="sect"><h2>Diese Woche noch</h2><span class="zahl">${liste.length}</span>
+      <button class="btn btn-s" onclick="go('woche')">Woche</button></div>
+    ${zeigen.map(a=>{
+      const k=a.kat?kat(a.kat):null;
+      const oben=hauptVon(a);
+      return `<div class="topfzeile" onclick="aufgabeOeffnen('${a.id}')">
+        ${k?`<i class="punkt" style="background:${k.f}"></i>`:""}
+        <span>${esc(a.t)}${oben?` <span class="mini">↳ ${esc(oben.t.slice(0,22))}</span>`:""}</span>
+        <button class="ztakt rest" onclick="event.stopPropagation();verschieben('${a.id}','${heute()}')">Heute</button>
+      </div>`;}).join("")}
+    ${rest>0?`<p class="note" style="margin:2px 0 8px">und ${rest} weitere unter „Woche".</p>`:""}`;
+}
+
+/* ---------- Heute: Vorschau auf morgen, zugleich Ablegezone ---------- */
+function morgenBlock(){
+  const m=morgen();
+  const passt=a=>!a.fertig&&a.wann===m;
+  const g=gruppen(passt);
+  return `<div class="sect"><h2>Morgen</h2><span class="zahl">${flach(passt).length}</span>
+      <button class="btn btn-s" onclick="schnellFuer('${m}')">Eintragen</button></div>
+    <div class="morgenzone" data-drop="${m}">
+      ${g.length?gruppenHtml(g):`<div class="leer">Noch nichts. Zieh eine Aufgabe am Griff hierher.</div>`}
+    </div>`;
+}
+
+/* ---------- Heute ---------- */
+function vHeute(){
+  const {faellig,ueberfaellig,fertig,faelligFlach,ueberFlach}=topfHeute();
+  const ges=faelligFlach.length+ueberFlach.length+fertig.length;
+  const anteil=ges?Math.round(fertig.length/ges*100):0;
+  const bogen=`<div class="bogen ${ges&&fertig.length===ges?"voll":""}">
+    <div class="bogen-kopf"><b>${ges?(fertig.length===ges?"Alles erledigt":fertig.length+" von "+ges+" erledigt"):"Noch nichts geplant"}</b>
+      <span>${new Date().getDate()}. ${MONATE[new Date().getMonth()].toUpperCase()} · ${kw()}</span>
+      <button class="ikon" onclick="naechsteWoche()" aria-label="Nächste Woche ansehen" title="Nächste Woche">${ICON_WOCHE_VOR}</button></div>
+    <div class="balken"><i style="width:${anteil}%"></i></div></div>`;
+
+  const nichts=!faellig.length&&!ueberfaellig.length&&!fertig.length
+    ? `<div class="leerzustand"><b>Der Tag ist frei</b>Trag oben etwas ein oder hol dir unter Listen eine Aufgabe aus einem deiner Vorräte.
+       <div style="margin-top:14px"><button class="btn" onclick="go('listen')">Zu den Listen</button></div></div>` : "";
+
+  /* Überfälliges lässt sich dort aufräumen, wo es auftaucht - statt drei
+     Ansichten weiter unter „Mehr". */
+  const ueberKopf=ueberfaellig.length
+    ? `<div class="sect"><h2>Überfällig</h2><span class="zahl">${ueberFlach.length}</span>
+         <button class="btn btn-s" onclick="ueberfaelligHolen()">Alle auf heute</button></div>
+       ${gruppenHtml(ueberfaellig,{datum:true,schnell:true})}`
+    : "";
+
+  return hinweisLeiste() + bogen + `<div style="margin-top:14px"></div>` + schnellFeld(heute(),null)
+    + ueberKopf
+    + (faellig.length?`<div class="sect"><h2>Für heute</h2><span class="zahl">${faelligFlach.length}</span></div>
+        <div data-drop="${heute()}">${gruppenHtml(faellig)}</div>`:`<div data-drop="${heute()}"></div>`)
+    + nichts
+    + wochenTopf()
+    + morgenBlock()
+    + heuteNotizen()
+    + (fertig.length?`<div class="sect"><h2>Heute geschafft</h2><span class="zahl">${fertig.length}</span></div>
+       ${fertig.map(a=>aufZeile(a,{})).join("")}`:"");
+}
+
+/* ---------- Woche ---------- */
+function vWoche(){
+  const tage=wochenTage(wochenVersatz);
+  const alle=aufListe();
+  const inWoche=a=>a.wann&&tage.includes(a.wann);
+  const kopf=`<div class="row-btns" style="margin-bottom:12px">
+      <button class="btn btn-s" onclick="wochenVersatz--;render()">‹</button>
+      <button class="btn btn-s" style="flex:1;text-align:center" onclick="wochenVersatz=0;render()">
+        ${wochenVersatz===0?"Diese Woche":wochenVersatz===1?"Nächste Woche":wochenVersatz===-1?"Letzte Woche":kw(wochenStart(wochenVersatz))}
+        · ${kw(wochenStart(wochenVersatz))}</button>
+      <button class="btn btn-s" onclick="wochenVersatz++;render()">›</button></div>`;
+
+  const bloecke=tage.map(d=>{
+    const offenAmTag=a=>a.wann===d&&!a.fertig;
+    const gOffen=gruppen(offenAmTag);
+    const offeneT=flach(offenAmTag);
+    const erledigtT=alle.filter(a=>a.wann===d&&a.fertig).sort((x,y)=>(y.fertig||0)-(x.fertig||0));
+    const fertigT=erledigtT.length;
+    const zeigErledigt=wocheFertig&&fertigT;
+    const inhalt=gruppenHtml(gOffen)+(zeigErledigt?aufListeHtml(erledigtT):"");
+    return `<div class="tagblock ${d===heute()?"heute":""}">
+      <div class="tagblock-h"><b>${TAGE[wochentag(d)]}${d===heute()?" · heute":""}</b>
+        <span>${ausIso(d).getDate()}.${ausIso(d).getMonth()+1}.${offeneT.length?" · "+offeneT.length+" OFFEN":""}${fertigT?" · "+fertigT+" ERLEDIGT":""}</span></div>
+      ${gOffen.length||zeigErledigt?inhalt:`<div class="leer">frei - <button class="btn btn-ghost btn-s" style="padding:0" onclick="schnellFuer('${d}')">etwas eintragen</button></div>`}
+    </div>`;}).join("");
+
+  const wochePasst=a=>!a.fertig&&a.wann==="woche";
+  const danachPasst=a=>!a.fertig&&a.wann==="danach";
+  const wocheOffen=gruppen(wochePasst), danach=gruppen(danachPasst);
+
+  const erledigtGes=alle.filter(a=>a.fertig&&tage.includes(a.wann)).length;
+  return hinweisLeiste() + kopf
+    + `<div class="row-btns" style="margin-bottom:10px">
+        <button class="btn btn-s" onclick="wocheFertig=!wocheFertig;render()">${wocheFertig?"Erledigte ausblenden":"Erledigte einblenden"}${erledigtGes?" ("+erledigtGes+")":""}</button></div>`
+    + bloecke
+    + `<div class="sect"><h2>Diese Woche, ohne festen Tag</h2><span class="zahl">${flach(wochePasst).length}</span></div>`
+    + (wocheOffen.length?gruppenHtml(wocheOffen):`<p class="note" style="margin-bottom:10px">Nichts offen.</p>`)
+    + schnellFeld("woche",null)
+    + `<div class="sect"><h2>Danach</h2><span class="zahl">${flach(danachPasst).length}</span></div>`
+    + (danach.length?gruppenHtml(danach):`<p class="note">Nichts vorgemerkt.</p>`);
+}
+/* Ein Tipp von „Heute" in die kommende Woche, ohne den Umweg über die
+   Wochenansicht und deren Pfeile. */
+function naechsteWoche(){ wochenVersatz=1; go("woche"); }
+function schnellFuer(d){
+  offenAuf=null;
+  openSheet(`<div class="sheet-kopf"><h2>Aufgabe für ${datumText(d)}</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+    <div class="schnell" style="margin-top:12px">
+      <input type="text" id="neublatt" placeholder="Aufgabe …" onkeydown="if(event.key==='Enter')neuAnlegen('${d}','','neublatt')">
+      <button class="btn btn-primary" onclick="neuAnlegen('${d}','','neublatt')">+</button></div>
+    <p class="note" style="margin:2px 0 0">Mehrere hintereinander gehen auch, das Blatt bleibt offen.</p>
+    <button class="btn btn-primary btn-wide fertig-knopf" onclick="closeSheet()">Fertig</button>`);
+  setTimeout(()=>{const e=document.getElementById("neublatt");if(e&&e.focus)e.focus();},60);
+}
+
+/* ---------- Listen (Vorräte ohne Datum) ---------- */
+function vListen(){
+  const alle=aufListe();
+  const ohneDatum=a=>!a.fertig&&!a.wann;
+  const katsSortiert=Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0));
+  /* In dieser Ansicht zählt die geerbte Liste, siehe listeVon() */
+  const inListe=(a,id)=>ohneDatum(a)&&listeVon(a)===id;
+  const offenZahl=id=>alle.filter(a=>inListe(a,id)).length;
+  /* Die Listen stehen als Reiter direkt oben. Vorher kostete jeder Wechsel drei
+     Handgriffe: Blatt öffnen, wählen, schließen. */
+  const chips=`<div class="chips" style="padding-bottom:10px">
+    <button class="chip" aria-pressed="${katFilter==="alle"}" onclick="katFilter='alle';render()">Alle<span class="anz">${alle.filter(a=>ohneDatum(a)).length}</span></button>
+    ${katsSortiert.map(([id,kk])=>`<button class="chip" aria-pressed="${katFilter===id}" onclick="katFilter='${id}';render()"><i class="punkt" style="background:${kk.f}"></i>${esc(kk.n)}<span class="anz">${offenZahl(id)}</span></button>`).join("")}
+    <button class="chip" onclick="katVerwalten()" aria-label="Listen verwalten" title="Listen verwalten">⚙</button></div>`;
+  const zeigen=katsSortiert.filter(([id])=>katFilter==="alle"||katFilter===id);
+  const bloecke=zeigen.map(([id,k])=>{
+    const g=gruppen(a=>inListe(a,id));
+    const notizZahl=Object.values(S.notizen||{}).filter(n=>n.kat===id&&!n.archiv).length;
+    return `<div class="sect"><h2><i class="punkt" style="background:${k.f}"></i> ${esc(k.n)}</h2>
+        <span class="zahl">${offenZahl(id)} offen${notizZahl?" · "+notizZahl+(notizZahl===1?" Notiz":" Notizen"):""}</span></div>
+      ${g.length?gruppenHtml(g,{schnell:true}):`<p class="note" style="margin-bottom:8px">Noch nichts gesammelt.</p>`}
+      <div class="schnell" style="margin-bottom:14px">
+        <input type="text" id="neu_${id}" placeholder="In „${esc(k.n)}“ sammeln …"
+          onkeydown="if(event.key==='Enter')sammeln('${id}')">
+        <button class="btn" onclick="sammeln('${id}')">+</button></div>`;
+  }).join("");
+
+  const ohnePasst=a=>ohneDatum(a)&&!listeVon(a);
+  const ohneListe=gruppen(ohnePasst);
+  if(aufSuche.trim()) return hinweisLeiste()+sucheFeld()+`<div id="suchtreffer">${sucheTreffer()}</div>`;
+  return hinweisLeiste() + sucheFeld() + chips + bloecke
+    + (ohneListe.length&&katFilter==="alle"
+      ? `<div class="sect"><h2>Ohne Liste</h2><span class="zahl">${flach(ohnePasst).length}</span></div>${gruppenHtml(ohneListe,{schnell:true})}`:"");
+}
+function listenFilterWaehlen(){
+  const alle=aufListe(), ohneDatum=a=>!a.fertig&&!a.wann;
+  const kats=Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0));
+  openSheet(`<div class="sheet-kopf"><h2>Liste wählen</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()">✕</button></div>
+    <button class="wahlzeile" aria-pressed="${katFilter==="alle"}" onclick="katFilter='alle';closeSheet()">Alle Listen<span class="anz">${alle.filter(ohneDatum).length}</span></button>
+    ${kats.map(([id,k])=>`<button class="wahlzeile" aria-pressed="${katFilter===id}" onclick="katFilter='${id}';closeSheet()">
+      <i class="punkt" style="background:${k.f}"></i>${esc(k.n)}
+      <span class="anz">${alle.filter(a=>ohneDatum(a)&&a.kat===id).length}</span></button>`).join("")}
+    <button class="btn btn-wide" style="margin-top:14px" onclick="closeSheet();katVerwalten()">Listen verwalten</button>`);
+}
+function sucheFeld(){
+  return `<div class="schnell"><input type="search" id="asuche" placeholder="Aufgaben und Notizen durchsuchen …" value="${esc(aufSuche)}" oninput="aufSucheAendern(this.value)">
+    ${aufSuche?`<button class="btn" onclick="aufSuche='';render()">✕</button>`:""}</div>`;
+}
+/* Eine Suche über beides: für etwas, das „Marco's brain" heißt, ist die Trennung
+   zwischen Aufgaben- und Notizsuche die unpassendere Idee. */
+function sucheTreffer(){
+  const q=normText(aufSuche);
+  const aufgaben=aufListe().filter(a=>normText(a.t).includes(q)||(a.notiz&&normText(a.notiz).includes(q)))
+    .sort((a,b)=>(a.fertig?1:0)-(b.fertig?1:0)||(b.erstellt||0)-(a.erstellt||0));
+  const notizen=notizenSuchen(aufSuche,"alle");
+  if(!aufgaben.length&&!notizen.length)
+    return `<div class="leerzustand"><b>Nichts gefunden</b>Gesucht wird in Aufgaben samt Notizfeld - auch im Erledigten - und in allen Notizen samt Archiv.</div>`;
+  return (aufgaben.length?`<div class="sect"><h2>Aufgaben</h2><span class="zahl">${aufgaben.length}</span></div>`
+      +aufgaben.slice(0,40).map(a=>aufZeile(a,{datum:true})).join(""):"")
+    +(notizen.length?`<div class="sect"><h2>Notizen</h2><span class="zahl">${notizen.length}</span></div>`
+      +notizen.slice(0,20).map(n=>{
+        const k=n.kat?kat(n.kat):null;
+        return `<button class="nspur" style="display:block;width:100%;text-align:left;margin-bottom:7px;border-left-color:${k?k.f:"var(--line-2)"}"
+          onclick="notizOeffnen('${n.id}')">
+          <b>${n.archiv?'<span class="mini">Archiv · </span>':""}${esc(n.titel||"Ohne Titel")}</b>
+          <span>${ausschnitt(n,aufSuche)}</span></button>`;}).join(""):"");
+}
+/* Nur den Trefferblock austauschen: ein vollständiges Neuzeichnen bei jedem
+   Buchstaben lässt auf dem Handy die Tastatur zucken und den Cursor springen. */
+function aufSucheAendern(v){
+  aufSuche=v;
+  const ziel=document.getElementById("suchtreffer");
+  if(ziel&&v.trim()){ ziel.innerHTML=sucheTreffer(); return; }
+  render();
+  const e=document.getElementById("asuche");
+  if(e&&e.focus){e.focus(); if(e.setSelectionRange)try{e.setSelectionRange(v.length,v.length)}catch(x){}}
+}
+function sammeln(katId){
+  const el=document.getElementById("neu_"+katId); if(!el||!el.value.trim())return;
+  const t=el.value; el.value="";
+  aufgabeAnlegen(t,null,katId);
+  const neu=document.getElementById("neu_"+katId); if(neu&&neu.focus)neu.focus();
+}
+
+/* ---------- Aufgabe bearbeiten ---------- */
+function aufgabeOeffnen(id){
+  const a=S.aufgaben[id]; if(!a) return;
+  offenAuf=id;                       /* damit das Blatt nach dem Ziehen mitkommt */
+  const body=()=>{
+    const b=S.aufgaben[id]; if(!b) return "";
+    const wannIst=w=>b.wann===w;
+    const festesDatum=/^\d{4}-/.test(b.wann||"");
+    const oben=hauptVon(b);
+    const kinder=oben?[]:kinderVon(id);
+    const fertigK=kinder.filter(x=>x.fertig).length;
+    return `<div class="sheet-kopf"><h2>${oben?"Unteraufgabe":"Aufgabe"}</h2>
+        <button class="btn btn-ghost btn-s" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+      <textarea id="atxt" rows="2" oninput="aufAendern('${id}',{t:this.value.trim()||'Ohne Titel'},false)">${esc(b.t)}</textarea>
+      ${oben?`<button class="btn btn-s btn-wide" style="margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px"
+            onclick="aufgabeOeffnen('${b.eltern}')">${ICON_UNTER}gehört zu „${esc(oben.t.slice(0,38))}“</button>`
+        :`<label class="fl">Unteraufgaben</label>
+      ${kinder.length?`<p class="note" style="margin:0 0 5px">${fertigK} von ${kinder.length} erledigt</p>
+        <div class="ubalken"><i style="width:${Math.round(fertigK/kinder.length*100)}%"></i></div>
+        <div id="sbox_${id}">${kinder.map(u=>`
+          <div class="usheet ${u.fertig?"fertig":""}" data-dnd="${u.id}">
+            <button class="uhak" onclick="haken('${u.id}');aufgabeOeffnen('${id}')" aria-label="${u.fertig?"Wieder öffnen":"Erledigt"}">
+              <svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></button>
+            <button class="t" onclick="aufgabeOeffnen('${u.id}')">${esc(u.t)}${
+              u.wann?` <span class="mini">${u.wann==="woche"?"Diese Woche":u.wann==="danach"?"Danach":datumText(u.wann)}</span>`:""}</button>
+            <button class="ugriff" onpointerdown="dndGriff(event,'sbox_${id}','aufgabe')" aria-label="Verschieben">${GRIFF}</button>
+            <button class="weg" onclick="unterLoeschen('${id}','${u.id}')" aria-label="Unteraufgabe löschen">✕</button>
+          </div>`).join("")}</div>`
+        :`<p class="note" style="margin:0 0 6px">Noch keine. Große Themen werden hier in Schritte zerlegt.</p>`}
+      <div class="uneu" style="padding-left:0">
+        <input type="text" id="usheet_${id}" placeholder="Unteraufgabe …"
+          onkeydown="if(event.key==='Enter')unterImBlatt('${id}')">
+        <button class="btn" onclick="unterImBlatt('${id}')" aria-label="Unteraufgabe anlegen">+</button></div>`}
+      <label class="fl">Wann</label>
+      <div class="chips" style="padding-bottom:4px">
+        <button class="chip" aria-pressed="${wannIst(heute())}" onclick="verschieben('${id}','${heute()}');aufgabeOeffnen('${id}')">Heute</button>
+        <button class="chip" aria-pressed="${wannIst(morgen())}" onclick="verschieben('${id}','${morgen()}');aufgabeOeffnen('${id}')">Morgen</button>
+        <button class="chip" aria-pressed="${wannIst("woche")}" onclick="verschieben('${id}','woche');aufgabeOeffnen('${id}')">Diese Woche</button>
+        <button class="chip" aria-pressed="${wannIst("danach")}" onclick="verschieben('${id}','danach');aufgabeOeffnen('${id}')">Danach</button>
+        <button class="chip" aria-pressed="${!b.wann}" onclick="verschieben('${id}',null);aufgabeOeffnen('${id}')">Nur sammeln</button>
+      </div>
+      ${b.wann?`<div class="row-btns" style="margin-top:6px">
+          <input type="date" style="flex:1" value="${festesDatum?b.wann:""}" onchange="if(this.value){verschieben('${id}',this.value);aufgabeOeffnen('${id}')}">
+          <button class="btn btn-s" onclick="umEinenTag('${id}');aufgabeOeffnen('${id}')">+1 Tag</button></div>`:""}
+      <label class="fl">Liste</label>
+      <div class="chips" style="padding-bottom:4px">
+        ${Object.entries(S.kategorien).sort((x,y)=>(x[1].pos||0)-(y[1].pos||0)).map(([kid,k])=>
+          `<button class="chip" aria-pressed="${b.kat===kid}" onclick="aufAendern('${id}',{kat:'${kid}'},false);aufgabeOeffnen('${id}')"><i class="punkt" style="background:${k.f}"></i>${esc(k.n)}</button>`).join("")}
+        <button class="chip" aria-pressed="${!b.kat}" onclick="aufAendern('${id}',{kat:null},false);aufgabeOeffnen('${id}')">Ohne</button>
+      </div>
+      <label class="fl">Wiederholung</label>
+      <div class="chips" style="padding-bottom:4px">
+        <button class="chip" aria-pressed="${!b.wdh}" onclick="aufAendern('${id}',{wdh:null},false);aufgabeOeffnen('${id}')">Einmalig</button>
+        ${Object.entries(WDH).map(([w,l])=>`<button class="chip" aria-pressed="${b.wdh===w}" onclick="wdhSetzen('${id}','${w}')">${l}</button>`).join("")}
+      </div>
+      ${b.wdh==="eigen"?`<div class="wdh-eigen">
+          <span class="note">Alle</span>
+          <input type="number" min="1" max="99" id="wdhzahl" value="${wdhZahlOk(b.wdhZahl)}"
+            onchange="aufAendern('${id}',{wdhZahl:wdhZahlOk(this.value)},false);aufgabeOeffnen('${id}')">
+          <div class="chips" style="padding-bottom:0">
+            ${Object.entries(WDH_EINHEIT).map(([e,l])=>`<button class="chip" aria-pressed="${(b.wdhEinheit||"tag")===e}"
+              onclick="aufAendern('${id}',{wdhEinheit:'${e}'},false);aufgabeOeffnen('${id}')">${l}</button>`).join("")}
+          </div></div>`:""}
+      ${wdhSchritt(b)&&wdhSchritt(b).einheit==="woche"?`<div class="chips" style="padding-bottom:4px;margin-top:6px">
+          <button class="chip" aria-pressed="${typeof b.wdhTag!=="number"}" onclick="aufAendern('${id}',{wdhTag:null},false);aufgabeOeffnen('${id}')">Gleicher Abstand</button>
+          ${TAGE_K.map((tk,i)=>`<button class="chip" aria-pressed="${b.wdhTag===i}" onclick="aufAendern('${id}',{wdhTag:${i}},false);aufgabeOeffnen('${id}')">${tk}</button>`).join("")}
+        </div>`:""}
+      ${b.wdh?`<p class="note" style="margin-top:4px">${esc(wdhText(b))} - beim Abhaken entsteht automatisch der nächste Termin${
+          naechsterTermin(b)?", der nächste wäre "+datumText(naechsterTermin(b)):""}.${
+          wdhSchritt(b)&&wdhSchritt(b).einheit==="woche"&&typeof b.wdhTag==="number"?" Immer "+TAGE[b.wdhTag]+"s.":""}</p>`:""}
+      <label class="fl" for="anotiz">Notiz dazu</label>
+      <textarea id="anotiz" rows="3" placeholder="Details, Telefonnummer, Link …"
+        oninput="aufAendern('${id}',{notiz:this.value.trim()||null},false)">${esc(b.notiz||"")}</textarea>
+      <label class="fl">Notiz</label>
+      ${b.notizId&&S.notizen[b.notizId]
+        ? `<div class="row-btns"><button class="btn btn-s" style="flex:1" onclick="closeSheet();notizOeffnen('${b.notizId}')">„${esc((S.notizen[b.notizId].titel||"Ohne Titel").slice(0,40))}" öffnen</button>
+             <button class="btn btn-s btn-ghost" onclick="aufAendern('${id}',{notizId:null},false);aufgabeOeffnen('${id}')">Lösen</button></div>`
+        : `<button class="btn btn-s btn-wide" onclick="notizZuAufgabe('${id}')">Notiz dazu anlegen</button>`}
+      <button class="btn btn-primary btn-wide fertig-knopf" onclick="closeSheet()">Fertig</button>
+      <div class="aktionen">
+        <button class="ak-akz" onclick="verdoppeln('${id}')">${ICON_KOPIE}Duplizieren</button>
+        ${oben
+          ? `<button class="ak-gold" onclick="herausloesen('${id}')">${ICON_LOESEN}Herauslösen</button>`
+          : (kinder.length?"":`<button class="ak-gold" onclick="unterordnenWaehlen('${id}')">${ICON_UNTERHAENGEN}Unterordnen</button>`)}
+        <button class="ak-rot" onclick="aufgabeLoeschenFragen('${id}',true)">${ICON_WEG}Löschen</button>
+      </div>`;
+  };
+  openSheet(body(),true);
+}
+/* Aus dem Blatt heraus anlegen: das Blatt muss danach den neuen Punkt zeigen,
+   und der Finger soll im Feld bleiben, um gleich den nächsten zu tippen. */
+function unterImBlatt(id){
+  if(!unterAnlegen(id,"usheet_"+id)) return;
+  aufgabeOeffnen(id);
+  setTimeout(()=>{const e=document.getElementById("usheet_"+id); if(e&&e.focus)e.focus();},60);
+}
+/* Aufgabe und Notiz gehören manchmal zusammen - ein Sprung in beide Richtungen
+   genügt dafür, ein ganzes Verknüpfungssystem braucht es nicht. */
+function notizZuAufgabe(id){
+  const a=S.aufgaben[id]; if(!a) return;
+  const nid="n"+id6();
+  mut("notizen/"+nid,{titel:a.t.slice(0,60),html:"",kat:a.kat||null,art:"frei",archiv:false,oben:false,
+    erstellt:Date.now(),geaendert:Date.now(),geoeffnet:Date.now(),pos:naechstePos(),ts:Date.now(),aufgabe:id},false);
+  aufAendern(id,{notizId:nid},false);
+  closeSheet(); notizOeffnen(nid);
+}
+function aufgabeZuNotiz(nid){
+  const n=S.notizen[nid]; if(!n) return;
+  const aid=aufgabeAnlegen(n.titel||textAus(n.html).slice(0,60)||"Ohne Titel",null,n.kat||null);
+  if(!aid) return;
+  aufAendern(aid,{notizId:nid},false);
+  notizAendern(nid,{aufgabe:aid},false);
+  hinweis("Aufgabe angelegt - liegt in deinen Listen.","Öffnen",()=>{notizSchliessen();aufgabeOeffnen(aid);});
+}
+function verdoppeln(id){
+  const a=S.aufgaben[id]; if(!a)return;
+  const neuId="a"+id6();
+  mut("aufgaben/"+neuId,{...a,fertig:null,erstellt:Date.now(),pos:naechstePos()},false);
+  /* Eine Kopie ohne ihre Punkte wäre keine Kopie des Themas. */
+  kinderVon(id).forEach(k=>{
+    const roh=S.aufgaben[k.id]; if(!roh) return;
+    mut("aufgaben/a"+id6(),{...roh,eltern:neuId,fertig:null,erstellt:Date.now(),pos:naechstePos()},false);
+  });
+  closeSheet();
+}
+
+/* ---------- Listen verwalten ---------- */
+function katBody(){
+  return `<div class="sheet-kopf"><h2>Listen</h2><button class="btn btn-ghost btn-s" onclick="closeSheet()">✕</button></div>
+    <p class="note" style="margin:8px 0 14px">Listen gelten für Aufgaben und Notizen gleichermaßen.</p>
+    ${Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0)).map(([id,k])=>`
+      <div class="liste-zeile"><i class="punkt" style="background:${k.f};width:12px;height:12px"></i>
+        <b style="flex:1">${esc(k.n)}</b>
+        <button class="btn btn-s" onclick="katFarbe('${id}')">Farbe</button>
+        <button class="btn btn-s" onclick="katUmbenennen('${id}')">Name</button>
+        <button class="btn btn-ghost btn-s" onclick="katLoeschen('${id}')">✕</button></div>`).join("")}
+    <div class="schnell" style="margin-top:12px">
+      <input type="text" id="katneu" placeholder="Neue Liste, etwa „Umzug“" onkeydown="if(event.key==='Enter')katAnlegen()">
+      <button class="btn btn-primary" onclick="katAnlegen()">+</button></div>
+    <button class="btn btn-wide btn-ghost" style="margin-top:10px" onclick="closeSheet()">Schließen</button>`;
+}
+function katVerwalten(){ openSheet(katBody()); }
+function katAnlegen(){
+  const el=document.getElementById("katneu"); if(!el||!el.value.trim())return;
+  const n=el.value.trim(); el.value="";
+  const pos=Object.values(S.kategorien).length;
+  mut("kategorien/k"+id6(),{n,f:FARBEN[pos%FARBEN.length],art:"beides",pos},false);
+  openSheet(katBody(),true);
+}
+function katUmbenennen(id){
+  const n=prompt("Neuer Name",S.kategorien[id].n); if(!n||!n.trim())return;
+  mut("kategorien/"+id+"/n",n.trim(),false); openSheet(katBody(),true);
+}
+function katFarbe(id){
+  const jetzt=FARBEN.indexOf(S.kategorien[id].f);
+  mut("kategorien/"+id+"/f",FARBEN[(jetzt+1)%FARBEN.length],false);
+  openSheet(katBody(),true);
+}
+function katLoeschen(id){
+  const auf=aufListe().filter(a=>a.kat===id).length;
+  const not=Object.values(S.notizen||{}).filter(n=>n.kat===id).length;
+  if(!confirm("Liste löschen?"+(auf+not?` ${auf} Aufgaben und ${not} Notizen bleiben erhalten, verlieren aber die Zuordnung.`:"")))return;
+  /* Nur die betroffenen Einträge anfassen - ein Rundumschlag auf alle Aufgaben
+     und Notizen würde alles überschreiben, was das andere Gerät gerade tut. */
+  aufListe().filter(a=>a.kat===id).forEach(a=>aufAendern(a.id,{kat:null},false));
+  Object.entries(S.notizen||{}).forEach(([nid,n])=>{if(n.kat===id)notizAendern(nid,{kat:null},false);});
+  mut("kategorien/"+id,null,false);
+  openSheet(katBody(),true);
+}
+
+/* ===== Notizen ===== */
+const NOTIZ_ARTEN_ENTFALLEN={
+  frei:{n:"Leer",v:""},
+  karte:{n:"Kartentext",v:"<p>Liebe/r …</p><p><br></p><p><br></p><p>Alles Liebe,<br>Marco</p>"},
+  buch:{n:"Buch oder Podcast",v:"<h3>Quelle</h3><p>Titel, Autor, Folge</p><h3>Kernaussagen</h3><ul><li>&nbsp;</li></ul><h3>Zitate</h3><ul><li>&nbsp;</li></ul><h3>Was ich mitnehme</h3><p>&nbsp;</p>"},
+  input:{n:"Input oder Vortrag",v:"<h3>Anlass und Publikum</h3><p>&nbsp;</p><h3>Kernbotschaft in einem Satz</h3><p>&nbsp;</p><h3>Roter Faden</h3><ol><li>&nbsp;</li><li>&nbsp;</li><li>&nbsp;</li></ol><h3>Beispiele und Geschichten</h3><ul><li>&nbsp;</li></ul><h3>Schluss und Aufruf</h3><p>&nbsp;</p>"},
+  projekt:{n:"Sammlung zu einem Thema",v:"<h3>Worum es geht</h3><p>&nbsp;</p><h3>Offene Fragen</h3><ul><li>&nbsp;</li></ul><h3>Gefundenes</h3><ul><li>&nbsp;</li></ul>"}
+};
+let offeneNotiz=null, speicherTimer=null;
+
+const textAus=h=>entziffern(String(h||"").replace(/<br\s*\/?>/gi," ").replace(/<\/(p|div|li|h\d)>/gi," ").replace(/<[^>]+>/g," "))
+  .replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+/* Notizen dürfen Auszeichnung enthalten, aber nichts Ausführbares. Der Inhalt kommt
+   aus dem Editor, aus geteilten Seiten und aus dem Google-Import - überall kann
+   fremdes HTML mitkommen, und es landet anschließend wieder in einem Element. */
+const SCHEMA_ERLAUBT=/^(?:https?|mailto|tel):/i;
+const BILD_ERLAUBT=/^data:image\/(?:png|jpe?g|gif|webp);base64,/i;
+/* „java&#115;cript:" wäre erst im Browser wieder ein Schema - deshalb werden
+   Entities und unsichtbare Zeichen vor der Prüfung aufgelöst. */
+function adresseSicher(wert){
+  const roh=String(wert)
+    .replace(/&#x([0-9a-f]+);?/gi,(_,h)=>String.fromCharCode(parseInt(h,16)))
+    .replace(/&#(\d+);?/g,(_,d)=>String.fromCharCode(+d))
+    .replace(/[\s\u0000-\u001f\u007f]/g,"");
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(roh)) return true;            /* relative Adresse */
+  return SCHEMA_ERLAUBT.test(roh)||BILD_ERLAUBT.test(roh);
+}
+const BOESE_TAGS="script|style|iframe|frame|frameset|object|embed|applet|link|meta|base|form|input|button|noscript";
+const sauberHtml=h=>String(h||"")
+  .replace(new RegExp("<\\s*("+BOESE_TAGS+")\\b[\\s\\S]*?<\\s*/\\s*\\1\\s*>","gi"),"")
+  .replace(new RegExp("<\\s*/?\\s*(?:"+BOESE_TAGS+")\\b[^>]*>","gi"),"")
+  /* Ereignis-Attribute - auch wenn sie mit / oder Umbruch statt Leerzeichen abgetrennt sind */
+  .replace(/[\s/]on\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi,"")
+  /* Adressen, die Code ausführen könnten. Eingefügte Bilder als data: bleiben erlaubt. */
+  .replace(/\s(href|src|xlink:href|action|formaction)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi,
+    (treffer,attr,a,b,c)=>adresseSicher(a!==undefined?a:(b!==undefined?b:(c||"")))?treffer:"");
+
+/* ---------- Suche: Wortweise, gewichtet nach Fundort ---------- */
+function notizenSuchen(q,modus){
+  const worte=normText(q).split("_").filter(w=>w.length>1);
+  let liste=Object.entries(S.notizen||{}).map(([id,n])=>({id,...n}));
+  if(modus==="archiv") liste=liste.filter(n=>n.archiv);
+  else if(modus!=="alle") liste=liste.filter(n=>!n.archiv);
+  if(!worte.length) return liste.sort((a,b)=>(b.geaendert||0)-(a.geaendert||0));
+  return liste.map(n=>{
+    const t=normText(n.titel), k=normText(kat(n.kat).n), b=normText(textAus(n.html));
+    let punkte=0, alle=true;
+    worte.forEach(w=>{
+      let p=0;
+      if(t.includes(w))p+=6;
+      if(k.includes(w))p+=3;
+      if(b.includes(w))p+=1+Math.min(3,(b.split(w).length-1));
+      if(!p)alle=false;
+      punkte+=p;
+    });
+    return {...n,punkte,alle};
+  }).filter(n=>n.alle).sort((a,b)=>b.punkte-a.punkte||(b.geaendert||0)-(a.geaendert||0));
+}
+/* Ausschnitt rund um den ersten Treffer, Fundstellen hervorgehoben */
+function ausschnitt(n,q){
+  const roh=textAus(n.html);
+  const worte=q.trim().split(/\s+/).filter(w=>w.length>1);
+  let start=0;
+  if(worte.length){
+    const i=roh.toLowerCase().indexOf(worte[0].toLowerCase());
+    if(i>60) start=i-40;
+  }
+  let s=(start?"… ":"")+roh.slice(start,start+180)+(roh.length>start+180?" …":"");
+  s=esc(s);
+  worte.forEach(w=>{ s=s.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>"); });
+  return s||"<i>Leer</i>";
+}
+
+const ICON_STIFT_N='<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l4 4"/></svg>';
+const ICON_WEG_N='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>';
+const ICON_NADEL='<svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-3 4h10l-3-4V3M12 13v8"/></svg>';
+const ICON_ARCHIV='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>';
+
+const SORTEN={erstellt:"Neueste zuerst",geoeffnet:"Zuletzt geöffnet",geaendert:"Zuletzt geändert",eigen:"Eigene Reihenfolge"};
+const notizSortierung=()=>{const s=(S.einst&&S.einst.notizSort)||"erstellt";return SORTEN[s]?s:"erstellt";};
+const notizPos=n=>n.pos||n.erstellt||0;
+/* Für jede Sortierung der passende Zeitstempel. Werte vor dem Jahr 2000 stammen
+   aus fehlerhaften Importen und werden übersprungen, sonst landet alles in „1970“. */
+const zeitOk=t=>typeof t==="number"&&t>946684800000;
+function sortWert(n,art){
+  const kette=art==="geoeffnet"?[n.geoeffnet,n.geaendert,n.erstellt]
+            :art==="geaendert"?[n.geaendert,n.erstellt,n.geoeffnet]
+            :[n.erstellt,n.geaendert,n.geoeffnet];
+  for(const t of kette) if(zeitOk(t)) return t;
+  return 0;
+}
+function notizenGeordnet(liste){
+  const art=notizSortierung();
+  const kern=art==="eigen"
+    ? (a,b)=>notizPos(a)-notizPos(b)
+    : (a,b)=>sortWert(b,art)-sortWert(a,art);
+  /* Angeheftetes steht immer oben, unabhängig von der gewählten Sortierung */
+  return liste.slice().sort((a,b)=>(b.oben?1:0)-(a.oben?1:0)||kern(a,b));
+}
+/* Zeitliche Gliederung: was heute war, was diese Woche, was älter */
+function zeitGruppe(n){
+  if(n.oben) return "Angeheftet";
+  const t=sortWert(n,notizSortierung()), d=iso(new Date(t));
+  if(d===heute()) return "Heute";
+  if(wochenTage(0).includes(d)) return "Diese Woche";
+  const jetzt=new Date(), dat=new Date(t);
+  if(dat.getFullYear()===jetzt.getFullYear()&&dat.getMonth()===jetzt.getMonth()) return "Diesen Monat";
+  if(dat.getFullYear()===jetzt.getFullYear()) return MONATE[dat.getMonth()];
+  return String(dat.getFullYear());
+}
+
+function vNotizen(){
+  return `<div class="schnell">
+      <input type="search" id="nsuche" placeholder="In allen Notizen suchen …" value="${esc(notizSuche)}" oninput="notizSucheAendern(this.value)">
+      <button class="btn btn-primary" onclick="notizNeu()" aria-label="Neue Notiz">+</button></div>
+    <div id="nchips" style="margin-bottom:10px">${notizFilterZeile()}</div>
+    <div id="ntreffer">${notizTreffer()}</div>`;
+}
+function notizFilterZeile(){
+  const status={aktiv:"Aktiv",archiv:"Archiv",alle:"Überall"}[notizFilter];
+  const sortKurz={erstellt:"neueste",geoeffnet:"zuletzt geöffnet",geaendert:"zuletzt geändert",eigen:"eigene Ordnung"}[notizSortierung()];
+  const anz=notizAuswahl().length;
+  const kats=Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0));
+  const zahl=id=>{
+    let l=Object.values(S.notizen||{});
+    if(notizFilter==="archiv") l=l.filter(x=>x.archiv); else if(notizFilter!=="alle") l=l.filter(x=>!x.archiv);
+    return id?l.filter(x=>x.kat===id).length:l.length;
+  };
+  /* Die Listen sind Reiter, ein Tipp genügt. Status und Reihenfolge stellt man
+     selten um, die bleiben im Blatt und würden die Reiterzeile nur zustellen. */
+  return `<div class="chips" style="padding-bottom:8px">
+      <button class="chip" aria-pressed="${katFilter==="alle"}" onclick="katFilter='alle';render()">Alle<span class="anz">${zahl(null)}</span></button>
+      ${kats.map(([id,k])=>`<button class="chip" aria-pressed="${katFilter===id}" onclick="katFilter='${id}';render()"><i class="punkt" style="background:${k.f}"></i>${esc(k.n)}<span class="anz">${zahl(id)}</span></button>`).join("")}
+    </div>
+    <button class="filterknopf" onclick="notizFilterWaehlen()">
+      <b>${status}</b><span class="anz">${anz} ${anz===1?"Notiz":"Notizen"} · ${sortKurz}</span><span class="pfeil">▾</span></button>`;
+}
+function notizAuswahl(){
+  const treffer=notizenSuchen(notizSuche,notizFilter);
+  return katFilter==="alle"?treffer:treffer.filter(n=>n.kat===katFilter);
+}
+function notizTreffer(){
+  const liste=notizSuche?notizAuswahl():notizenGeordnet(notizAuswahl());
+  if(!liste.length) return `<div class="leerzustand"><b>${notizSuche?"Nichts gefunden":(notizFilter==="archiv"?"Archiv ist leer":"Noch keine Notiz")}</b>
+    ${notizSuche?"Andere Begriffe probieren, oder oben auf „Überall“ stellen, um das Archiv einzubeziehen.":"Mit dem Plus oben rechts legst du eine an."}</div>`;
+  /* Bei eigener Reihenfolge oder Suche keine Zeitgruppen, sonst würde die Ordnung zerfallen */
+  const gruppieren=!notizSuche&&notizSortierung()!=="eigen";
+  if(!gruppieren) return `<div id="nbox">`+liste.map(n=>notizKarte(n,"nbox")).join("")+`</div>`;
+  let letzte="", raus="";
+  liste.forEach(n=>{
+    const g=zeitGruppe(n);
+    if(g!==letzte){ raus+=(letzte?`</div>`:"")+`<div class="gruppe">${g}</div><div id="nbox_${slug(g)}">`; letzte=g; }
+    raus+=notizKarte(n,"nbox_"+slug(g));
+  });
+  return raus+(letzte?`</div>`:"");
+}
+/* Der Kasten wird übergeben, nicht ein zweites Mal ausgerechnet. Vorher stand in
+   der Karte immer „nbox_<Zeitgruppe>", auch wenn die Liste bei eigener
+   Reihenfolge gar nicht gruppiert war und schlicht „nbox" hieß. Der Griff zeigte
+   dann auf einen Kasten, den es nicht gab - und Ziehen tat nichts mehr, und zwar
+   ab dem Augenblick, in dem man das erste Mal etwas gezogen hatte. */
+function notizKarte(n,box){
+  const k=n.kat?kat(n.kat):null;
+  box=box||"nbox";
+  const bild=/<img/i.test(n.html||"");
+  return `<div class="notizreihe" data-dnd="${n.id}" style="border-left-color:${k?k.f:"var(--line-2)"}">
+    <button class="griff" onpointerdown="dndGriff(event,'${box}','notiz')" aria-label="Verschieben">${GRIFF}</button>
+    <button class="notiz" onclick="notizOeffnen('${n.id}')">
+      <b>${n.oben?'<span style="color:var(--akz)">▲ </span>':""}${esc(n.titel||"Ohne Titel")}</b>
+      <p>${notizSuche?ausschnitt(n,notizSuche):esc(textAus(n.html).slice(0,150)||"Leer")}</p>
+      <span class="nm">${k?`<span class="tag" style="background:${k.f}22;color:${k.f}">${esc(k.n)}</span>`:""}
+        ${n.archiv?`<span class="tag tag-gold">Archiv</span>`:""}
+        ${bild?`<span class="tag">Bild</span>`:""}
+        <span class="mini">${new Date(n.geaendert||n.erstellt||Date.now()).toLocaleDateString("de-DE")}</span></span>
+    </button>
+    ${`<span class="notiz-akt">
+      <button onclick="notizAnheften('${n.id}')" aria-label="${n.oben?"Lösen":"Anheften"}" style="${n.oben?"color:var(--akz)":""}">${ICON_NADEL}</button>
+      <button onclick="notizArchivListe('${n.id}')" aria-label="${n.archiv?"Zurückholen":"Archivieren"}">${ICON_ARCHIV}</button>
+      <button onclick="notizLoeschenFragen('${n.id}')" aria-label="Löschen">${ICON_WEG_N}</button></span>`}
+  </div>`;
+}
+/* Ein Blatt für Status und Liste statt einer langen Chipreihe */
+function notizFilterWaehlen(){
+  const kats=Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0));
+  const zahl=(f,k)=>{
+    let l=Object.values(S.notizen||{});
+    if(f==="archiv")l=l.filter(n=>n.archiv); else if(f!=="alle")l=l.filter(n=>!n.archiv);
+    return k?l.filter(n=>n.kat===k).length:l.length;
+  };
+  openSheet(`<div class="sheet-kopf"><h2>Notizen filtern</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()">✕</button></div>
+    <label class="fl">Status</label>
+    ${[["aktiv","Aktiv"],["archiv","Archiv"],["alle","Überall"]].map(([f,l])=>
+      `<button class="wahlzeile" aria-pressed="${notizFilter===f}" onclick="notizFilter='${f}';closeSheet()">${l}<span class="anz">${zahl(f,null)}</span></button>`).join("")}
+    <label class="fl">Liste</label>
+    <button class="wahlzeile" aria-pressed="${katFilter==="alle"}" onclick="katFilter='alle';closeSheet()">Alle Listen<span class="anz">${zahl(notizFilter,null)}</span></button>
+    ${kats.map(([id,k])=>`<button class="wahlzeile" aria-pressed="${katFilter===id}" onclick="katFilter='${id}';closeSheet()">
+      <i class="punkt" style="background:${k.f}"></i>${esc(k.n)}<span class="anz">${zahl(notizFilter,id)}</span></button>`).join("")}
+    <label class="fl">Reihenfolge</label>
+    ${Object.entries(SORTEN).map(([f,l])=>
+      `<button class="wahlzeile" aria-pressed="${notizSortierung()===f}" onclick="mut('einst/notizSort','${f}',false);closeSheet()">${l}</button>`).join("")}
+    <button class="btn btn-wide" style="margin-top:14px" onclick="closeSheet();katVerwalten()">Listen verwalten</button>`);
+}
+function notizTeil(){ render(); }
+function notizSucheAendern(v){
+  notizSuche=v;
+  const t=document.getElementById("ntreffer");
+  if(!t){render();return;}
+  t.innerHTML=notizTreffer();
+  const c=document.getElementById("nchips"); if(c)c.innerHTML=notizFilterZeile();
+}
+function notizAnheften(id){
+  const n=S.notizen[id]; if(!n) return;
+  notizAendern(id,{oben:!n.oben});
+  hinweis(n.oben?"Nicht mehr angeheftet":"Nach oben geheftet");
+}
+function notizArchivListe(id){
+  const n=S.notizen[id]; if(!n) return;
+  notizAendern(id,{archiv:!n.archiv});
+  hinweis(n.archiv?"Aus dem Archiv geholt":"Archiviert","Rückgängig",()=>notizAendern(id,{archiv:!!n.archiv}));
+}
+function notizLoeschenFragen(id){
+  const n=S.notizen[id]; if(!n) return;
+  bestaetigen("Notiz löschen?","„"+(n.titel||"Ohne Titel").slice(0,60)+"“","Löschen",()=>{
+    const kopie=n;
+    mut("notizen/"+id,null);
+    hinweis("Notiz gelöscht","Rückgängig",()=>mut("notizen/"+id,{...kopie,ts:Date.now()}));
+  });
+}
+
+/* ---------- Anlegen ---------- */
+/* Vorlagen sind entfallen: eine neue Notiz startet immer leer. */
+function notizNeu(){ notizAnlegen(); }
+function notizAnlegen(){
+  const id="n"+id6();
+  mut("notizen/"+id,{titel:"",html:"",kat:katFilter!=="alle"?katFilter:null,
+    art:"frei",archiv:false,erstellt:Date.now(),geaendert:Date.now(),pos:naechstePos()},false);
+  closeSheet(); notizOeffnen(id);
+  setTimeout(()=>{const t=document.getElementById("ntitel"); if(t&&t.focus)t.focus();},80);
+}
+
+/* ---------- Editor ---------- */
+function notizOeffnen(id){
+  const n=S.notizen[id]; if(!n) return;
+  offeneNotiz=id;
+  setPfad(S,"notizen/"+id+"/geoeffnet",Date.now()); schreibenLokal();
+  senden("notizen/"+id+"/geoeffnet",S.notizen[id].geoeffnet);
+  const kats=Object.entries(S.kategorien).sort((a,b)=>(a[1].pos||0)-(b[1].pos||0));
+  openSheet(`<div class="sheet-kopf"><h2>Notiz</h2>
+      <button class="btn btn-ghost btn-s" onclick="notizSchliessen()" aria-label="Schließen">✕</button></div>
+    <input type="text" id="ntitel" placeholder="Titel" value="${esc(n.titel||"")}"
+      style="font-size:19px;font-weight:650;border:0;background:transparent;padding:0 0 8px" oninput="notizMerken()">
+    <div class="chips" style="padding-bottom:6px">
+      ${kats.map(([kid,k])=>`<button class="chip" aria-pressed="${n.kat===kid}" onclick="notizAendern('${id}',{kat:'${kid}'},false);this.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true')"><i class="punkt" style="background:${k.f}"></i>${esc(k.n)}</button>`).join("")}
+      <button class="chip" aria-pressed="${!n.kat}" onclick="notizAendern('${id}',{kat:null},false);this.parentNode.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));this.setAttribute('aria-pressed','true')">Ohne Liste</button>
+    </div>
+    <div class="werkzeug">
+      <button onclick="fmtBlock('h3')" title="Abschnitt">Abschnitt</button>
+      <button onclick="fmtBlock('p')" title="Fließtext">Text</button>
+      <button onclick="fmt('insertUnorderedList')" title="Aufzählung">•&nbsp;Liste</button>
+      <button onclick="fmt('insertOrderedList')" title="Nummeriert">1.&nbsp;Liste</button>
+      <button onclick="fmt('bold')" title="Fett"><b>F</b></button>
+      <button onclick="fmt('italic')" title="Kursiv"><i>K</i></button>
+      <button onclick="fmt('strikeThrough')" title="Durchgestrichen"><s>D</s></button>
+      <button onclick="fmt('insertHorizontalRule')" title="Trennlinie">Linie</button>
+      <button onclick="bildEinfuegen()" title="Bild einfügen">Bild</button>
+    </div>
+    <div class="editor" id="edit" contenteditable="true" data-leer="Schreib los …" oninput="notizMerken()">${sauberHtml(n.html)}</div>
+    ${n.aufgabe&&S.aufgaben[n.aufgabe]
+      ? `<div class="row-btns" style="margin-top:10px"><button class="btn btn-s" style="flex:1" onclick="notizSchliessen();aufgabeOeffnen('${n.aufgabe}')">Zugehörige Aufgabe öffnen</button></div>`
+      : `<button class="btn btn-s btn-wide" style="margin-top:10px" onclick="aufgabeZuNotiz('${id}')">Aufgabe daraus machen</button>`}
+    <button class="btn btn-primary btn-wide fertig-knopf" onclick="notizSchliessen()">Fertig</button>
+    <div class="aktionen">
+      <button onclick="notizTeilen('${id}')">${ICON_TEILEN}Teilen</button>
+      <button class="${n.oben?"ak-an":"ak-akz"}" onclick="notizAendern('${id}',{oben:${!n.oben}},false);notizOeffnen('${id}')">${ICON_NADEL}${n.oben?"Lösen":"Anheften"}</button>
+      <button class="ak-gold" onclick="notizArchiv('${id}')">${ICON_ARCHIV}${n.archiv?"Zurückholen":"Archivieren"}</button>
+      <button class="ak-rot" onclick="notizLoeschenAusEditor('${id}')">${ICON_WEG_N}Löschen</button>
+    </div>
+    <p class="note" style="margin-top:10px" id="nstatus">Wird beim Tippen gespeichert.</p>`);
+}
+function fmt(befehl){ document.execCommand&&document.execCommand(befehl,false,null); const e=document.getElementById("edit"); if(e&&e.focus)e.focus(); notizMerken(); }
+function fmtBlock(t){ document.execCommand&&document.execCommand("formatBlock",false,t); const e=document.getElementById("edit"); if(e&&e.focus)e.focus(); notizMerken(); }
+function notizMerken(){
+  if(!offeneNotiz) return;
+  clearTimeout(speicherTimer);
+  const st=document.getElementById("nstatus"); if(st)st.textContent="…";
+  speicherTimer=setTimeout(()=>{
+    const id=offeneNotiz; if(!id||!S.notizen[id]) return;
+    const e=document.getElementById("edit"), t=document.getElementById("ntitel");
+    const html=e?sauberHtml(e.innerHTML):S.notizen[id].html;
+    let titel=t?t.value.trim():"";
+    if(!titel){ const roh=textAus(html); titel=roh.slice(0,60)||""; }
+    mut("notizen/"+id,{...S.notizen[id],titel,html,geaendert:Date.now(),ts:Date.now()},false);
+    const s2=document.getElementById("nstatus"); if(s2)s2.textContent="Gespeichert um "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  },600);
+}
+function notizSchliessen(){
+  clearTimeout(speicherTimer); notizMerkenSofort();
+  /* Wer eine Notiz anlegt und ohne Eingabe wieder schließt, soll keine leere
+     zurücklassen. Es geht nichts verloren - da war ja nichts. */
+  const id=offeneNotiz, n=id&&S.notizen[id];
+  offeneNotiz=null; closeSheet();
+  if(n&&!String(n.titel||"").trim()&&!textAus(n.html).trim()&&!n.aufgabe) mut("notizen/"+id,null);
+}
+function notizMerkenSofort(){
+  const id=offeneNotiz; if(!id||!S.notizen[id]) return;
+  const e=document.getElementById("edit"), t=document.getElementById("ntitel");
+  const html=e?sauberHtml(e.innerHTML):S.notizen[id].html;
+  let titel=t?t.value.trim():"";
+  if(!titel) titel=textAus(html).slice(0,60);
+  mut("notizen/"+id,{...S.notizen[id],titel,html,geaendert:Date.now(),ts:Date.now()},false);
+}
+function notizArchiv(id){ notizMerkenSofort(); notizAendern(id,{archiv:!S.notizen[id].archiv},false); offeneNotiz=null; closeSheet(); }
+function notizLoeschenAusEditor(id){
+  const n=S.notizen[id]; if(!n) return;
+  clearTimeout(speicherTimer); offeneNotiz=null;
+  bestaetigen("Notiz löschen?","„"+(n.titel||"Ohne Titel").slice(0,60)+"“","Löschen",()=>{
+    mut("notizen/"+id,null);
+    hinweis("Notiz gelöscht","Rückgängig",()=>mut("notizen/"+id,{...n,ts:Date.now()}));
+  });
+}
+async function notizTeilen(id){
+  notizMerkenSofort();
+  const n=S.notizen[id];
+  const t=(n.titel?n.titel+"\n\n":"")+textAus(n.html);
+  try{ if(navigator.share){await navigator.share({title:n.titel||"Notiz",text:t});return;} }catch(e){ if(e&&e.name==="AbortError")return; }
+  openSheet(`<div class="grab"></div><h2 style="font-size:19px">Als Text</h2>
+    <p class="note" style="margin:8px 0 12px">Antippen markiert alles.</p>
+    <textarea rows="14" onclick="this.select()">${esc(t)}</textarea>
+    <button class="btn btn-wide btn-ghost" style="margin-top:8px" onclick="notizOeffnen('${id}')">Zurück</button>`);
+}
+
+/* ---------- Bilder: verkleinern, sonst ist der Speicher schnell voll ---------- */
+function bildEinfuegen(){
+  const f=document.getElementById("bildwahl"); if(!f) return;
+  f.value="";
+  f.onchange=async()=>{
+    const datei=f.files&&f.files[0]; if(!datei) return;
+    try{
+      const daten=await bildVerkleinern(datei,1200,0.72);
+      document.execCommand&&document.execCommand("insertImage",false,daten);
+      notizMerken();
+    }catch(e){ alert("Das Bild konnte nicht eingefügt werden."); }
+  };
+  f.click();
+}
+function bildVerkleinern(datei,maxKante,guete){
+  return new Promise((ok,fehler)=>{
+    const leser=new FileReader();
+    leser.onerror=()=>fehler(new Error("lesen"));
+    leser.onload=()=>{
+      const bild=new Image();
+      bild.onerror=()=>fehler(new Error("laden"));
+      bild.onload=()=>{
+        let {width:b,height:h}=bild;
+        const f=Math.min(1,maxKante/Math.max(b,h));
+        b=Math.round(b*f); h=Math.round(h*f);
+        const c=document.createElement("canvas"); c.width=b; c.height=h;
+        c.getContext("2d").drawImage(bild,0,0,b,h);
+        ok(c.toDataURL("image/jpeg",guete));
+      };
+      bild.src=leser.result;
+    };
+    leser.readAsDataURL(datei);
+  });
+}
+
+/* ===== Import aus Asana ===== */
+/* Asana legt beim Export eines Projekts eine CSV an: eine Kopfzeile, darunter je
+   Aufgabe eine Zeile. Felder dürfen Kommas, Zeilenumbrüche und Anführungszeichen
+   enthalten - „Notes" tut das regelmäßig. Deshalb ein richtiger Leser und kein
+   split(","), das an der ersten mehrzeiligen Beschreibung zerbricht. */
+function csvLesen(text){
+  /* Excel und Asana schreiben gern ein Byte-Order-Mark voran; es gehört nicht zum ersten Spaltennamen. */
+  const s=String(text||"").replace(/^\uFEFF/,"");
+  const zeilen=[]; let feld="", zeile=[], inAnf=false;
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(inAnf){
+      if(c==='"'){ if(s[i+1]==='"'){ feld+='"'; i++; } else inAnf=false; }
+      else feld+=c;
+      continue;
+    }
+    if(c==='"'){ inAnf=true; continue; }
+    if(c===","){ zeile.push(feld); feld=""; continue; }
+    if(c==="\r") continue;
+    if(c==="\n"){ zeile.push(feld); feld=""; zeilen.push(zeile); zeile=[]; continue; }
+    feld+=c;
+  }
+  if(feld.length||zeile.length){ zeile.push(feld); zeilen.push(zeile); }
+  return zeilen.filter(z=>z.some(x=>String(x==null?"":x).trim()!==""));
+}
+
+/* Asana benennt die Spalten je nach Sprache und Exportalter unterschiedlich.
+   Gesucht wird deshalb nach Namen, nicht nach Positionen; was fehlt, fehlt eben. */
+const ASANA_SPALTEN={
+  aid:["task id","id"],
+  typ:["type"],
+  name:["name","task name","aufgabe"],
+  notizen:["notes","description","beschreibung"],
+  faellig:["due date","due on","fälligkeitsdatum","faelligkeitsdatum"],
+  fertig:["completed at","completed","abgeschlossen am"],
+  erstellt:["created at","erstellt am"],
+  abschnitt:["section/column","section","column","abschnitt"],
+  projekt:["projects","project","projekt","projekte"],
+  etiketten:["tags","tag","etiketten"],
+  eltern:["parent task","parent","übergeordnete aufgabe"]
+};
+function asanaSpalten(kopf){
+  const norm=(kopf||[]).map(h=>String(h==null?"":h).trim().toLowerCase());
+  const raus={};
+  Object.entries(ASANA_SPALTEN).forEach(([feld,namen])=>{
+    const i=norm.findIndex(h=>namen.indexOf(h)>=0);
+    if(i>=0) raus[feld]=i;
+  });
+  return raus;
+}
+/* Asana schreibt Daten als „2026-08-14" oder „2026-08-14 09:12:33". Uhrzeiten
+   interessieren hier nicht - die App kennt nur Tage. */
+const asanaDatum=w=>{ const m=String(w==null?"":w).match(/(\d{4})-(\d{2})-(\d{2})/); return m?m[0]:null; };
+const asanaZeit=w=>{ const d=asanaDatum(w); return d?ausIso(d).getTime():null; };
+/* Mehrfachwerte stehen kommagetrennt in einem Feld; genommen wird der erste. */
+const asanaErstes=w=>String(w==null?"":w).split(",")[0].trim();
+
+function asanaLesen(name,text){
+  const zeilen=csvLesen(text);
+  if(zeilen.length<2) return {fehler:"keine Datenzeilen"};
+  const sp=asanaSpalten(zeilen[0]);
+  if(sp.name===undefined) return {fehler:"keine Spalte „Name“"};
+  const aufgaben=[];
+  zeilen.slice(1).forEach((z,i)=>{
+    const f=k=>sp[k]===undefined?"":String(z[sp[k]]==null?"":z[sp[k]]).trim();
+    const t=f("name");
+    if(!t) return;
+    /* Abschnitte tauchen in manchen Exporten als eigene Zeile auf. Sie sind
+       keine Aufgaben, sondern die Überschrift darüber. */
+    if(f("typ").toLowerCase()==="section") return;
+    aufgaben.push({
+      datei:name, schluessel:f("aid")||(name+"#"+i),
+      aid:f("aid"), t, notiz:f("notizen"),
+      faellig:asanaDatum(f("faellig")), fertig:asanaZeit(f("fertig")),
+      erstellt:asanaZeit(f("erstellt")),
+      abschnitt:f("abschnitt"), projekt:asanaErstes(f("projekt")),
+      etikett:asanaErstes(f("etiketten")), elternRoh:f("eltern")
+    });
+  });
+  return {aufgaben};
+}
+
+/* Die Spalte „Parent task" enthält je nach Export die Kennung, den Namen oder
+   „Name (Kennung)". Alle drei werden aufgelöst; was sich nicht auflösen lässt,
+   wird eine gewöhnliche Aufgabe statt einer verwaisten. */
+function asanaEltern(liste){
+  const nachId={}, nachName={};
+  liste.forEach(a=>{ if(a.aid) nachId[a.aid]=a.schluessel; nachName[normText(a.t)]=a.schluessel; });
+  const raus={};
+  liste.forEach(a=>{
+    const roh=a.elternRoh; if(!roh) return;
+    /* Der volle Name zählt zuerst: eine Aufgabe darf „Angebot (2)" heißen. Erst
+       danach wird eine angehängte Klammer als Kennung gelesen. */
+    const inKlammer=(roh.match(/\((\d+)\)\s*$/)||[])[1];
+    const ziel=nachId[roh]||nachName[normText(roh)]
+      ||(inKlammer?nachId[inKlammer]:null)
+      ||nachName[normText(roh.replace(/\s*\(\d+\)\s*$/,""))];
+    if(ziel&&ziel!==a.schluessel) raus[a.schluessel]=ziel;
+  });
+  /* Genau eine Ebene, wie überall in dieser App: Enkel hängen sich an den
+     obersten Vorfahren. Der Zähler bricht auch einen Ring auf. */
+  Object.keys(raus).forEach(k=>{
+    let oben=raus[k], schutz=0;
+    while(raus[oben]&&schutz++<8) oben=raus[oben];
+    raus[k]=oben===k?undefined:oben;
+    if(!raus[k]) delete raus[k];
+  });
+  return raus;
+}
+
+/* ---------- Oberfläche ---------- */
+let asanaStand=null;
+const asanaOpt={erledigteMit:false,listeAus:"abschnitt",alteTermine:true};
+const ASANA_QUELLE={abschnitt:"Abschnitt",projekt:"Projekt",etikett:"Etikett",keine:"Keine"};
+
+function asanaImport(){
+  asanaStand=null;
+  openSheet(asanaMaske());
+  const f=document.getElementById("asanawahl");
+  if(f){ f.value=""; f.onchange=()=>asanaDateienLesen(f.files); }
+}
+function asanaMaske(){
+  return `<div class="sheet-kopf"><h2>Aus Asana übernehmen</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+    <p class="note" style="margin:6px 0 12px">In Asana das Projekt öffnen, oben im Menü <b>Exportieren/Drucken → CSV</b>.
+      Die Datei hier auswählen; mehrere Projekte auf einmal gehen auch.
+      Unteraufgaben aus der Spalte „Parent task“ hängen sich richtig ein.</p>
+    <button class="btn btn-primary btn-wide" onclick="asanaWaehlen()">Dateien auswählen</button>
+    <div id="asanabericht" style="margin-top:14px">${asanaStand?asanaBericht():""}</div>`;
+}
+function asanaWaehlen(){ const f=document.getElementById("asanawahl"); if(f&&f.click)f.click(); }
+
+async function asanaDateienLesen(dateien){
+  const liste=[...(dateien||[])];
+  if(!liste.length) return;
+  const ziel=document.getElementById("asanabericht");
+  if(ziel) ziel.innerHTML='<p class="note">Wird gelesen …</p>';
+  const aufgaben=[], kaputt=[];
+  for(const f of liste){
+    try{
+      const d=asanaLesen(f.name, await f.text());
+      if(d.fehler) kaputt.push(f.name+" ("+d.fehler+")");
+      else aufgaben.push(...d.aufgaben);
+    }catch(e){ kaputt.push(f.name+" (nicht lesbar)"); }
+  }
+  asanaStand={dateien:liste.length,aufgaben,kaputt,eltern:asanaEltern(aufgaben)};
+  openSheet(asanaMaske(),true);
+}
+function asanaAuswahl(){
+  if(!asanaStand) return [];
+  return asanaStand.aufgaben.filter(a=>asanaOpt.erledigteMit||!a.fertig);
+}
+/* Woraus die Liste entsteht - und ob dabei überhaupt etwas herauskommt */
+const asanaListenName=a=>({abschnitt:a.abschnitt,projekt:a.projekt,etikett:a.etikett,keine:""})[asanaOpt.listeAus]||"";
+function asanaBericht(){
+  const alle=asanaStand.aufgaben;
+  const genommen=asanaAuswahl();
+  const erledigt=alle.filter(a=>a.fertig).length;
+  const unter=genommen.filter(a=>asanaStand.eltern[a.schluessel]).length;
+  const mitTermin=genommen.filter(a=>a.faellig).length;
+  const alt=genommen.filter(a=>a.faellig&&a.faellig<heute()).length;
+  const schonDa=new Set(Object.values(S.aufgaben||{}).map(a=>a.asana).filter(Boolean));
+  const doppelt=genommen.filter(a=>a.aid&&schonDa.has(a.aid)).length;
+  const namen=[...new Set(genommen.map(asanaListenName).filter(Boolean))];
+  const neueListen=namen.filter(e=>!Object.values(S.kategorien).some(k=>slug(k.n)===slug(e)));
+
+  return `<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px">
+      <b style="font-size:15px">${alle.length} ${alle.length===1?"Aufgabe":"Aufgaben"} aus ${asanaStand.dateien} ${asanaStand.dateien===1?"Datei":"Dateien"}</b>
+      <p class="note" style="margin-top:8px">
+        <b style="color:var(--ink)">${genommen.length-doppelt} werden übernommen</b>${doppelt?", "+doppelt+" schon vorhanden und übersprungen":""}<br>
+        ${erledigt} erledigt${asanaOpt.erledigteMit?(erledigt===1?" (kommt mit)":" (kommen mit)"):(erledigt===1?" (bleibt draußen)":" (bleiben draußen)")}<br>
+        ${unter?(unter===1?"eine davon wird eine Unteraufgabe":unter+" davon werden Unteraufgaben")+"<br>":""}
+        ${mitTermin} mit Termin${alt?", davon "+alt+" in der Vergangenheit"+(asanaOpt.alteTermine?(alt===1?" - der landet im Sammeln":" - die landen im Sammeln"):(alt===1?" - der bleibt überfällig":" - die bleiben überfällig")):""}<br>
+        ${neueListen.length?"Neue Liste"+(neueListen.length>1?"n":"")+": "+neueListen.map(esc).join(", "):"Keine neue Liste"}
+        ${asanaStand.kaputt.length?"<br>Nicht lesbar: "+asanaStand.kaputt.slice(0,3).map(esc).join(", "):""}
+      </p></div>
+
+    <label class="fl">Erledigte</label>
+    <div class="chips" style="padding-bottom:4px">
+      <button class="chip" aria-pressed="${!asanaOpt.erledigteMit}" onclick="asanaSchalter('erledigteMit',false)">Weglassen</button>
+      <button class="chip" aria-pressed="${asanaOpt.erledigteMit}" onclick="asanaSchalter('erledigteMit',true)">Mitnehmen</button>
+    </div>
+    <label class="fl">Liste kommt aus</label>
+    <div class="chips" style="padding-bottom:4px">
+      ${Object.entries(ASANA_QUELLE).map(([q,l])=>`<button class="chip" aria-pressed="${asanaOpt.listeAus===q}"
+        onclick="asanaSchalter('listeAus','${q}')">${l}</button>`).join("")}
+    </div>
+    <label class="fl">Termine, die schon vorbei sind</label>
+    <div class="chips" style="padding-bottom:4px">
+      <button class="chip" aria-pressed="${asanaOpt.alteTermine}" onclick="asanaSchalter('alteTermine',true)">Ins Sammeln</button>
+      <button class="chip" aria-pressed="${!asanaOpt.alteTermine}" onclick="asanaSchalter('alteTermine',false)">Als überfällig</button>
+    </div>
+    ${genommen.length?`<div class="sect"><h2>Vorschau</h2><span class="zahl">erste 5</span></div>
+      ${genommen.slice(0,5).map(a=>{
+        const oben=asanaStand.eltern[a.schluessel];
+        const eltern=oben?asanaStand.aufgaben.find(x=>x.schluessel===oben):null;
+        const l=asanaListenName(a);
+        return `<div class="notiz" style="cursor:default">
+          <b>${esc(a.t)}</b>
+          ${a.notiz?`<p>${esc(a.notiz.slice(0,110))}</p>`:""}
+          <span class="nm">${l?`<span class="tag">${esc(l)}</span>`:""}
+            ${eltern?`<span class="tag tag-akz">↳ ${esc(eltern.t.slice(0,28))}</span>`:""}
+            ${a.faellig?`<span class="mini">${datumText(a.faellig)}</span>`:`<span class="mini">ohne Termin</span>`}
+            ${a.fertig?`<span class="tag tag-erf">erledigt</span>`:""}</span></div>`;}).join("")}`
+      :`<p class="note" style="margin-top:12px">Nach diesen Regeln bleibt nichts übrig.</p>`}
+
+    <button class="btn btn-primary btn-wide" style="margin-top:14px" ${genommen.length?"":"disabled"} onclick="asanaUebernehmen()">
+      ${genommen.length?"Jetzt übernehmen":"Nichts zu übernehmen"}</button>`;
+}
+function asanaSchalter(feld,wert){ asanaOpt[feld]=wert; openSheet(asanaMaske(),true); }
+
+function asanaUebernehmen(){
+  const genommen=asanaAuswahl();
+  if(!genommen.length) return;
+  /* Was schon einmal aus Asana kam, kommt nicht ein zweites Mal. Die Kennung
+     bleibt an der Aufgabe stehen, damit ein späterer Export dasselbe erkennt. */
+  const schonDa={};
+  Object.entries(S.aufgaben||{}).forEach(([id,a])=>{ if(a.asana) schonDa[a.asana]=id; });
+
+  /* Listen anlegen, soweit nötig */
+  const listeFuer={};
+  [...new Set(genommen.map(asanaListenName).filter(Boolean))].forEach(e=>{
+    const da=Object.entries(S.kategorien).find(([,k])=>slug(k.n)===slug(e));
+    if(da){ listeFuer[e]=da[0]; return; }
+    const id="k"+id6(), pos=Object.keys(S.kategorien).length;
+    setPfad(S,"kategorien/"+id,{n:e,f:FARBEN[pos%FARBEN.length],art:"beides",pos});
+    listeFuer[e]=id;
+  });
+
+  /* Erst alle Kennungen vergeben, dann schreiben: sonst zeigt eine Unteraufgabe
+     auf eine Hauptaufgabe, die es noch nicht gibt. */
+  const neu={};
+  genommen.forEach(a=>{ neu[a.schluessel]=(a.aid&&schonDa[a.aid])||("a"+id6()); });
+
+  let angelegt=0, uebersprungen=0, alsUnter=0;
+  genommen.forEach(a=>{
+    if(a.aid&&schonDa[a.aid]){ uebersprungen++; return; }
+    const obenSchluessel=asanaStand.eltern[a.schluessel];
+    const eltern=obenSchluessel?(neu[obenSchluessel]||null):null;
+    let wann=a.faellig||null;
+    if(wann&&asanaOpt.alteTermine&&wann<heute()) wann=null;
+    const l=asanaListenName(a);
+    setPfad(S,"aufgaben/"+neu[a.schluessel],{
+      t:a.t, wann, kat:listeFuer[l]||null, eltern:eltern||null,
+      fertig:a.fertig||null, notiz:a.notiz||null,
+      erstellt:a.erstellt||Date.now(), pos:naechstePos(), ts:Date.now(),
+      asana:a.aid||null
+    });
+    angelegt++; if(eltern) alsUnter++;
+  });
+  schreibenLokal();
+  if(basis()) senden("",S);
+  asanaStand=null; closeSheet(); go("listen");
+  hinweis(angelegt+" aus Asana übernommen"+(alsUnter?", "+(alsUnter===1?"eine davon als Unteraufgabe":alsUnter+" davon als Unteraufgaben"):"")
+    +(uebersprungen?", "+uebersprungen+" schon vorhanden":""));
+}
+
+/* ===== Textwerkzeug für Notizen ===== */
+
+const ENTITAET={nbsp:" ",amp:"&",quot:'"',apos:"'",lt:"<",gt:">",auml:"ä",ouml:"ö",uuml:"ü",
+  Auml:"Ä",Ouml:"Ö",Uuml:"Ü",szlig:"ß",eacute:"é",ndash:"-",mdash:"-",hellip:"…",
+  bdquo:"„",ldquo:"“",rdquo:"”",lsquo:"‘",rsquo:"’",laquo:"«",raquo:"»",deg:"°",euro:"€",middot:"·"};
+const entziffern=t=>String(t||"")
+  .replace(/&#x([0-9a-f]+);/gi,(_,h)=>String.fromCodePoint(parseInt(h,16)))
+  .replace(/&#(\d+);/g,(_,d)=>String.fromCodePoint(+d))
+  .replace(/&([a-z]+);/gi,(m,n)=>ENTITAET[n]!==undefined?ENTITAET[n]:m);
+
+/* ===== Gerüst, Einstellungen, Start ===== */
+const TABS=[
+ ["heute","Heute",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+ ["woche","Woche",'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/>'],
+ ["listen","Listen",'<path d="M4 7h1M4 12h1M4 17h1M9 7h11M9 12h11M9 17h7"/>'],
+ ["notizen","Notizen",'<path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/>'],
+ ["mehr","Mehr",'<circle cx="12" cy="6" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="18" r="1.4"/>']
+];
+function nav(){
+  /* Die Zahl am Reiter zählt, was abgehakt werden kann - Unteraufgaben mit.
+     Gruppen braucht sie nicht, deshalb rechnet sie hier selbst. */
+  const heut=heute();
+  const rest=aufListe().filter(a=>offen(a)&&(a.wann===heut||(a.wann&&a.wann<heut&&/^\d{4}-/.test(a.wann)))).length;
+  document.getElementById("nav").innerHTML=TABS.map(([id,l,ic])=>
+    `<button onclick="go('${id}')" ${tab===id?'aria-current="page"':""}><svg viewBox="0 0 24 24">${ic}</svg>${
+      id==="heute"&&rest?`<i class="badge">${rest}</i>`:""}<span>${l}</span></button>`).join("");
+  const h=document.getElementById("hdside");
+  if(h) h.innerHTML=basis()?`<span class="sync ${syncState==="live"?"on":syncState==="lokal"?"":"off"}"><i></i>${syncState}</span>`:"";
+}
+function go(t){tab=t;render();scrollTo(0,0);}
+const TITEL={heute:["Heute",APP_NAME],woche:["Überblick","Woche"],listen:["Vorräte","Listen"],notizen:["Sammlung","Notizen"],mehr:["Einstellungen","Mehr"]};
+function render(){
+  /* Während eines Zugs bleibt das Bild stehen. Würde hier neu gezeichnet,
+     hinge der Finger an einem Element, das es nicht mehr gibt. Nachgeholt wird
+     es, sobald der Zug vorbei ist. */
+  if(dndSperre){ dndNachholen=true; return; }
+  const [eb,ti]=TITEL[tab];
+  document.getElementById("eyebrow").textContent=eb;
+  document.getElementById("titel").textContent=ti;
+  const inhalt={heute:vHeute,woche:vWoche,listen:vListen,notizen:vNotizen,mehr:vMehr}[tab]();
+  document.getElementById("view").innerHTML=(tab==="notizen"||tab==="mehr"?hinweisLeiste():"")+inhalt;
+  nav();
+}
+/* Die Reiterzeilen im Blatt rollen waagerecht. Steht das Gewählte weit rechts -
+   „Benutzerdefiniert" ist der sechste Rhythmus -, sieht man ohne Zutun nicht,
+   was eingestellt ist. Also holt das Blatt es beim Öffnen heran. */
+function chipsHeranholen(wurzel){
+  if(!wurzel||typeof wurzel.querySelectorAll!=="function") return;
+  wurzel.querySelectorAll(".chips").forEach(reihe=>{
+    if(!(reihe.scrollWidth>reihe.clientWidth)) return;
+    const an=reihe.querySelector('.chip[aria-pressed="true"]');
+    if(!an) return;
+    reihe.scrollLeft=Math.max(0,an.offsetLeft-(reihe.clientWidth-an.offsetWidth)/2);
+  });
+}
+function openSheet(html,behalten){
+  const alt=document.querySelector(".sheet-in"), y=behalten&&alt?alt.scrollTop:0;
+  /* Der Griff daneben schließt nichts mehr. Beim Tippen einer Beschreibung
+     reichte vorher ein Fehlgriff neben das Blatt, und alles war zu. */
+  document.getElementById("sheet").innerHTML=`<div class="sheet"><div class="sheet-in">${html}</div></div>`;
+  document.body.style.overflow="hidden";
+  if(y){const neu=document.querySelector(".sheet-in");if(neu)neu.scrollTop=y;}
+  chipsHeranholen(document.getElementById("sheet"));
+}
+function closeSheet(){
+  offenAuf=null;
+  if(offeneNotiz){notizMerkenSofort();offeneNotiz=null;}
+  document.getElementById("sheet").innerHTML="";
+  document.body.style.overflow=""; render();
+}
+
+/* ---------- Rückblick: was in den letzten Tagen zusammenkam ---------- */
+function rueckblick(){
+  const tage=[...Array(7)].map((_,i)=>iso(new Date(Date.now()-i*TAG_MS)));
+  const alle=aufListe().filter(a=>a.fertig);
+  return tage.map(d=>({d,n:alle.filter(a=>iso(new Date(a.fertig))===d).length}));
+}
+/* Zahlen allein tragen wenig. Einmal die Woche zu sehen, was tatsächlich
+   zusammenkam, ist die Belohnung, wegen der die App gebaut wurde. */
+function rueckblickListe(){
+  const grenze=Date.now()-7*TAG_MS;
+  const fertig=aufListe().filter(a=>a.fertig&&a.fertig>=grenze)
+    .sort((a,b)=>b.fertig-a.fertig);
+  if(!fertig.length) return `<p class="note">In den letzten sieben Tagen ist nichts abgehakt worden.</p>`;
+  const nachTag={};
+  fertig.forEach(a=>{const d=iso(new Date(a.fertig));(nachTag[d]=nachTag[d]||[]).push(a);});
+  return Object.entries(nachTag).map(([d,liste])=>`
+    <div class="rbtag">${esc(datumText(d))} · ${liste.length}</div>
+    ${liste.map(a=>{
+      const k=a.kat?kat(a.kat):null;
+      const oben=hauptVon(a);
+      return `<div class="rbzeile">${k?`<i class="punkt" style="background:${k.f}"></i>`:""}
+        <s>${esc(a.t)}</s>${oben?`<span class="mini">↳ ${esc(oben.t.slice(0,22))}</span>`:""}${a.von?`<span class="mini">${esc(a.von)}</span>`:""}</div>`;}).join("")}`).join("");
+}
+
+function rueckblickZeigen(){
+  openSheet(`<div class="sheet-kopf"><h2>Die letzten sieben Tage</h2>
+      <button class="btn btn-ghost btn-s" onclick="closeSheet()" aria-label="Schließen">✕</button></div>
+    ${rueckblickListe()}`);
+}
+function vMehr(){
+  const rb=rueckblick(), max=Math.max(1,...rb.map(x=>x.n));
+  const offenGes=aufListe().filter(offen).length;
+  const notGes=Object.values(S.notizen||{}).length;
+  const archGes=Object.values(S.notizen||{}).filter(n=>n.archiv).length;
+  const bilder=Object.values(S.notizen||{}).reduce((s,n)=>s+((String(n.html||"").match(/<img/gi)||[]).length),0);
+  let platz=0; try{platz=Math.round((localStorage.getItem(KEY)||"").length/1024);}catch(e){}
+
+  return `<div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px">
+      <b style="font-size:15px">Die letzten sieben Tage</b>
+      <div style="display:flex;align-items:flex-end;gap:6px;margin-top:12px">
+        ${rb.slice().reverse().map(x=>`<div style="flex:1;text-align:center">
+          <div style="height:54px;display:flex;align-items:flex-end">
+            <div style="width:100%;height:${Math.round(x.n/max*50)+4}px;background:${x.n?"var(--erf)":"var(--line)"};border-radius:4px 4px 0 0"></div></div>
+          <div class="mini" style="margin-top:5px">${TAGE_K[wochentag(x.d)]}</div>
+          <div class="mini" style="font-family:var(--mono)">${x.n||"&nbsp;"}</div></div>`).join("")}
+      </div>
+      <p class="note" style="margin-top:10px">${rb.reduce((s,x)=>s+x.n,0)} ${rb.reduce((s,x)=>s+x.n,0)===1?"Aufgabe":"Aufgaben"} erledigt · ${offenGes} noch offen</p>
+      <button class="btn btn-s btn-wide" style="margin-top:10px" onclick="rueckblickZeigen()">Zeigen, was es war</button></div>
+
+    <div class="sect"><h2>Listen</h2></div>
+    <button class="btn btn-wide" onclick="katVerwalten()">Listen verwalten</button>
+
+    <div class="sect"><h2>Aufräumen</h2></div>
+    <div class="row-btns">
+      <button class="btn btn-s" onclick="altesAufraeumen()">Erledigtes älter als 30 Tage löschen</button>
+      <button class="btn btn-s" onclick="ueberfaelligHolen()">Überfälliges auf heute ziehen</button>
+    </div>
+    <p class="note" style="margin-top:9px">${notGes} ${notGes===1?"Notiz":"Notizen"}, davon ${archGes} im Archiv · ${bilder} ${bilder===1?"Bild":"Bilder"} · ${platz} KB belegt</p>
+
+    <div class="sect"><h2>Sync zwischen Geräten</h2></div>
+    <div class="card" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px">
+      <p class="note">Status: <b style="color:var(--ink)">${basis()?SYNCTEXT[syncState]||syncState:"nur auf diesem Gerät"}</b>${queue.length?` · ${queue.length===1?"1 Änderung wartet":queue.length+" Änderungen warten"}`:""}</p>
+      ${basis()&&dauerfehler()?`<p class="note" style="color:var(--rot);font-weight:550;margin-top:6px">${SYNC_FEHLER[syncState]}</p>`:""}
+      ${basis()?`<div class="row-btns" style="margin-top:8px"><button class="btn btn-s" onclick="versuche=0;verbinden();flush()">Neu verbinden</button>
+        ${queue.length?`<button class="btn btn-s" onclick="flush()">Wartendes senden</button>`:""}</div>`:""}
+      <label class="fl" for="gname">Dein Name auf diesem Gerät (optional)</label>
+      <input type="text" id="gname" value="${esc(cfg.name||"")}" placeholder="leer lassen = anonym"
+        onchange="cfg.name=this.value.trim();schreibenLokal();render()">
+      <p class="note" style="margin-top:4px">Steht hier ein Name, wird beim Abhaken vermerkt, wer es war - sichtbar nur im Rückblick. Leer bleibt alles wie bisher.</p>
+      <label class="fl" for="db">Datenbank-URL aus Firebase</label>
+      <input type="url" id="db" value="${esc(cfg.db)}" placeholder="https://name-default-rtdb.europe-west1.firebasedatabase.app">
+      <label class="fl" for="hid">Code für diese App</label>
+      <input type="text" id="hid" value="${esc(cfg.hid)}" placeholder="mindestens 20 Zeichen">
+      <div class="row-btns" style="margin-top:10px">
+        <button class="btn btn-s" onclick="codeErzeugen()">Code erzeugen</button>
+        <button class="btn btn-s btn-primary" onclick="cfgSpeichern()">Speichern und verbinden</button>
+        ${basis()?`<button class="btn btn-s" onclick="hochladen()">Diesen Stand hochladen</button>`:""}
+      </div>
+      <p class="note" style="margin-top:11px">Beim ersten Verbinden werden beide Stände zusammengeführt: Was es nur auf einem Gerät gibt, bleibt erhalten; bei gleichen Einträgen gewinnt der jüngere. „Diesen Stand hochladen“ brauchst du deshalb nur, wenn du bewusst überschreiben willst.</p>
+      <p class="note" style="margin-top:8px">Du kannst dasselbe Firebase-Projekt wie beim Küchenplan nutzen. Nimm aber einen <b>eigenen Code</b>, sonst vermischen sich die Daten beider Apps. Die vorhandenen Regeln passen unverändert.</p>
+    </div>
+
+    <div class="sect"><h2>Umzug aus Asana</h2></div>
+    <button class="btn btn-wide" onclick="asanaImport()">Asana-Export (CSV) einlesen</button>
+    <p class="note" style="margin-top:9px">Projekt in Asana öffnen, „Exportieren/Drucken → CSV“. Unteraufgaben, Termine, Beschreibungen und Abschnitte kommen mit; was schon einmal übernommen wurde, bleibt beim nächsten Mal außen vor.</p>
+
+    <div class="sect"><h2>Sichern</h2></div>
+    <div class="row-btns">
+      <button class="btn btn-s" onclick="allesExportieren()">Alles als Datei sichern</button>
+      <button class="btn btn-s" onclick="allesImportieren()">Sicherung einspielen</button>
+    </div>
+
+    <div class="sect"><h2>Zurücksetzen</h2></div>
+    <button class="btn btn-wide" onclick="if(confirm('Wirklich alle Daten auf diesem Gerät löschen?')){localStorage.removeItem(KEY);location.reload()}">App zurücksetzen</button>
+    <p class="note" style="margin-top:12px;text-align:center">${APP_NAME} ${VERSION}</p>`;
+}
+function altesAufraeumen(){
+  const grenze=Date.now()-30*TAG_MS;
+  const weg=aufListe().filter(a=>a.fertig&&a.fertig<grenze);
+  if(!weg.length){alert("Nichts zum Aufräumen - alles Erledigte ist jünger als 30 Tage.");return;}
+  if(!confirm(weg.length+" erledigte Aufgaben endgültig löschen?"))return;
+  /* Einzeln löschen statt die ganze Sammlung zu überschreiben: nur so entsteht
+     je Aufgabe ein Grabstein, und nur so bleibt stehen, was das andere Gerät
+     inzwischen angelegt hat. */
+  weg.forEach(a=>mut("aufgaben/"+a.id,null,false));
+  render();
+}
+function ueberfaelligHolen(){
+  const ueberfaellig=topfHeute().ueberFlach;
+  if(!ueberfaellig.length){alert("Nichts ist überfällig.");return;}
+  /* Einzeln schreiben: ein Rundumschlag auf alle Aufgaben würde zeitgleiche
+     Änderungen des anderen Geräts überschreiben. */
+  ueberfaellig.forEach(a=>aufAendern(a.id,{wann:heute()},false));
+  go("heute");
+}
+function codeErzeugen(){
+  const a="abcdefghijkmnopqrstuvwxyz23456789"; let s="";
+  const r=crypto.getRandomValues(new Uint8Array(24)); r.forEach(x=>s+=a[x%a.length]);
+  document.getElementById("hid").value=s;
+}
+function cfgSpeichern(){
+  cfg.db=document.getElementById("db").value.trim().replace(/\/$/,"");
+  cfg.hid=document.getElementById("hid").value.trim();
+  if(cfg.hid&&cfg.hid.length<20){alert("Der Code muss mindestens 20 Zeichen haben - so verlangen es die Firebase-Regeln.");return;}
+  schreibenLokal(); verbinden(); render();
+}
+async function hochladen(){
+  if(!confirm("Den Stand dieses Geräts in die Datenbank schreiben? Ein dort vorhandener Stand wird überschrieben."))return;
+  await senden("",S); render();
+}
+function allesExportieren(){
+  const daten=JSON.stringify(S,null,1);
+  openSheet(`<div class="grab"></div><h2 style="font-size:19px">Sicherung</h2>
+    <p class="note" style="margin:8px 0 12px">Text kopieren und ablegen. Enthält Aufgaben, Notizen und Listen samt Bildern.</p>
+    <textarea rows="12" onclick="this.select()">${esc(daten)}</textarea>
+    <button class="btn btn-wide btn-ghost" style="margin-top:8px" onclick="closeSheet()">Schließen</button>`);
+}
+function allesImportieren(){
+  openSheet(`<div class="grab"></div><h2 style="font-size:19px">Sicherung einspielen</h2>
+    <p class="note" style="margin:8px 0 12px">Ersetzt den aktuellen Stand vollständig.</p>
+    <textarea id="imp" rows="10" placeholder='{ "aufgaben": … }'></textarea>
+    <button class="btn btn-primary btn-wide" style="margin-top:10px" onclick="importAusfuehren()">Einspielen</button>
+    <button class="btn btn-wide btn-ghost" style="margin-top:6px" onclick="closeSheet()">Abbrechen</button>`);
+}
+function importAusfuehren(){
+  let d;
+  try{ d=JSON.parse(document.getElementById("imp").value); }
+  catch(e){ alert("Das ist kein gültiges JSON."); return; }
+  if(!d||typeof d!=="object"||(!d.aufgaben&&!d.notizen)){alert("Darin stecken weder Aufgaben noch Notizen.");return;}
+  if(!confirm("Aktuellen Stand ersetzen?"))return;
+  S={...leer(),...d};
+  schreibenLokal(); if(basis())senden("",S);
+  closeSheet(); go("heute");
+}
+
+/* ---------- Geteilte Inhalte aufnehmen ---------- */
+function shareAufnehmen(){
+  const p=new URLSearchParams(location.search);
+  const url=p.get("url")||"", titel=p.get("title")||"", text=p.get("text")||"";
+  if(!url&&!titel&&!text) return false;
+  history.replaceState({},"",location.pathname);
+  const inhalt=[titel,text,url].filter(Boolean).join("\n");
+  openSheet(`<div class="sheet-kopf"><h2>Geteiltes übernehmen</h2><button class="btn btn-ghost btn-s" onclick="closeSheet()">✕</button></div>
+    <p class="note" style="margin:8px 0 12px">Als schnelle Aufgabe oder als Notiz mit dem vollen Text.</p>
+    <textarea id="geteilt" rows="5">${esc(inhalt)}</textarea>
+    <button class="btn btn-primary btn-wide" style="margin-top:10px" onclick="geteiltAlsAufgabe()">Als Aufgabe</button>
+    <button class="btn btn-wide" style="margin-top:6px" onclick="geteiltAlsNotiz()">Als Notiz</button>
+    <button class="btn btn-wide btn-ghost" style="margin-top:6px" onclick="closeSheet()">Verwerfen</button>`);
+  return true;
+}
+function geteiltAlsAufgabe(){
+  const t=document.getElementById("geteilt").value.split("\n")[0];
+  aufgabeAnlegen(t,null,null); closeSheet(); go("listen");
+}
+function geteiltAlsNotiz(){
+  const roh=document.getElementById("geteilt").value;
+  const zeilen=roh.split("\n").filter(Boolean);
+  const id="n"+id6();
+  mut("notizen/"+id,{titel:zeilen[0]||"Geteilt",html:zeilen.map(z=>"<p>"+esc(z)+"</p>").join(""),
+    kat:null,art:"frei",archiv:false,erstellt:Date.now(),geaendert:Date.now()},false);
+  closeSheet(); go("notizen"); notizOeffnen(id);
+}
+
+/* ---------- Der Plus-Knopf tritt zur Seite ----------
+   Er schwebt über dem Inhalt und stand damit ständig auf irgendeiner Zeile.
+   Beim Blättern nach unten liest man, beim Blättern nach oben will man
+   eintragen: also verschwindet er beim Lesen und kommt zurück, sobald man
+   umkehrt. Ganz oben ist er immer da, und unter dem Inhalt steht so viel Luft,
+   dass er am Seitenende nichts mehr verdeckt. */
+let letzteHoehe=0;
+function daumenMitlaufen(){
+  const k=document.getElementById("daumen"); if(!k||!k.classList) return;
+  const y=Math.max(0,typeof scrollY==="number"?scrollY:0);
+  if(y>letzteHoehe+4&&y>90) k.classList.add("weg");        /* nach unten: lesen */
+  else if(y<letzteHoehe-4||y<=90) k.classList.remove("weg"); /* nach oben: eintragen */
+  letzteHoehe=y;
+}
+
+/* ---------- Start ---------- */
+if(typeof document!=="undefined"&&document.getElementById){
+  lesenLokal();
+  render();
+  shareAufnehmen();
+  if(basis())verbinden();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+  addEventListener("scroll",daumenMitlaufen,{passive:true});
+  /* Tageswechsel im Hintergrund abfangen, damit "Heute" stimmt */
+  let letzterTag=heute();
+  setInterval(()=>{
+    if(heute()!==letzterTag){letzterTag=heute();render();}
+    syncPruefen();
+  },30000);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState!=="visible") return;
+    if(heute()!==letzterTag){letzterTag=heute();render();}
+    syncPruefen();
+  });
+}
+
+</script>
+</body>
+</html>
